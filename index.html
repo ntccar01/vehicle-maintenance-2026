@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>車輛簡易保養與故障自救｜道安講習 30–40 分鐘互動模擬教材</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card-soft: #273449;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --amber: #f59e0b;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --border: rgba(148, 163, 184, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+    background: radial-gradient(circle at 15% 15%, #1e293b 0%, #0f172a 60%, #090d16 100%);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 頂部單行導覽列 */
+  header {
+    flex-shrink: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .brand-badge {
+    background: linear-gradient(135deg, #10b981, #0284c7);
+    color: #fff;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+  .brand h1 { font-size: clamp(0.9rem, 1.1vw, 1.06rem); font-weight: 900; color: #fff; white-space: nowrap; }
+
+  .nav-steps { display: flex; gap: 5px; flex-wrap: nowrap; overflow-x: auto; }
+  .nav-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: clamp(0.75rem, 0.9vw, 0.86rem);
+    font-weight: 700;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: #fff; border-color: var(--accent); }
+  .nav-btn.active {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.4);
+  }
+  .nav-time { font-size: 0.68rem; background: rgba(255,255,255,0.16); padding: 1px 4px; border-radius: 4px; }
+
+  .header-tools { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .tool-btn {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 5px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.76rem;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: all 0.18s;
+  }
+  .tool-btn:hover { background: var(--accent); color: #0f172a; }
+  .tool-btn.red-toggle {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.45);
+  }
+  .tool-btn.red-toggle.active {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color: #fff;
+    border-color: #fecaca;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
+  }
+  .tool-btn.video-btn {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fde047;
+    border-color: rgba(245, 158, 11, 0.5);
+  }
+  .tool-btn.video-btn:hover { background: var(--amber); color: #0f172a; }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 3px 6px;
+    border-radius: 8px;
+  }
+  .timer-display {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--amber);
+    min-width: 44px;
+    text-align: center;
+  }
+  .timer-btn {
+    background: var(--bg-card-soft);
+    color: #fff;
+    border: none;
+    padding: 3px 6px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .timer-btn:hover { background: var(--accent); color: #0f172a; }
+
+  /* 主內容區 */
+  main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: clamp(8px, 1.3vh, 14px) 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .section { display: none; flex: 1; flex-direction: column; min-height: 0; animation: fadeIn 0.3s ease; }
+  .section.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: clamp(7px, 1.1vh, 12px);
+    gap: 12px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .section-tag { color: var(--accent); font-weight: 900; font-size: clamp(0.8rem, 1.15vh, 0.92rem); margin-bottom: 2px; }
+  .section-title { font-size: clamp(1.28rem, 2.35vh, 1.78rem); font-weight: 900; line-height: 1.2; }
+  .section-sub { color: var(--text-muted); font-size: clamp(0.9rem, 1.4vh, 1.04rem); margin-top: 2px; }
+
+  .hl { color: #fde047; font-weight: 800; }
+  .hl-red, .quiz-exp b, .sim-detail strong {
+    color: #ff5c6c;
+    font-weight: 900;
+    background: rgba(255, 92, 108, 0.14);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+  .ghost-btn {
+    background: var(--bg-card);
+    color: #fff;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.86rem;
+  }
+  .ghost-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .cta-btn {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* 紅字透視模式 */
+  body.red-focus-mode .sim-detail,
+  body.red-focus-mode .quiz-exp,
+  body.red-focus-mode .info-list li {
+    color: rgba(148, 163, 184, 0.35) !important;
+  }
+  body.red-focus-mode .hl-red,
+  body.red-focus-mode .quiz-exp b,
+  body.red-focus-mode .sim-detail strong {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #dc2626, #ef4444) !important;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.72);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  /* 子分頁 */
+  .sub-tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; flex-shrink: 0; }
+  .sub-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 7px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: clamp(0.92rem, 1.48vh, 1.05rem);
+    font-weight: 800;
+  }
+  .sub-btn.active { background: var(--accent); color: #0f172a; border-color: transparent; }
+  .sub-panel { display: none; flex: 1; min-height: 0; animation: fadeIn 0.28s ease; }
+  .sub-panel.active { display: flex; flex-direction: column; }
+
+  /* 雙欄模擬舞台 */
+  .stage-2col {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: clamp(14px, 2vh, 22px);
+    align-items: stretch;
+  }
+  @media (max-width: 880px) { .stage-2col { grid-template-columns: 1fr; } }
+  .canvas-box {
+    background: #0b1220;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-width: 0;
+  }
+  .canvas-box svg { width: 100%; height: 100%; max-height: clamp(270px, 52vh, 440px); }
+  .detail-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .panel-card {
+    background: rgba(15, 23, 42, 0.78);
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    padding: clamp(14px, 2vh, 20px);
+  }
+  .panel-card h3 { font-size: clamp(1.28rem, 2.2vh, 1.65rem); font-weight: 900; color: #fde047; margin-bottom: 8px; }
+  .sim-detail { font-size: clamp(1.06rem, 1.85vh, 1.3rem); color: #e2e8f0; line-height: 1.58; }
+  .info-list { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
+  .info-list li { font-size: clamp(1.04rem, 1.8vh, 1.24rem); color: #e2e8f0; line-height: 1.52; }
+
+  /* ===== STEP 1：引擎室熱點 ===== */
+  .hotspot-btn { cursor: pointer; transition: transform 0.18s; }
+  .hotspot-btn:hover { filter: brightness(1.25); }
+  @keyframes pulseRing { 0% { r: 16; opacity: 0.9; } 100% { r: 28; opacity: 0; } }
+  .hs-ring { animation: pulseRing 1.8s infinite; pointer-events: none; }
+  .check-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .ck-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    background: rgba(148, 163, 184, 0.15);
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .ck-pill.active { border-color: var(--amber); color: #fde047; background: rgba(245, 158, 11, 0.18); }
+  .ck-pill.done { border-color: #22c55e; color: #86efac; background: rgba(34, 197, 94, 0.18); }
+
+  /* ===== STEP 2：儀表板亮燈急診室 ===== */
+  .dash-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+  }
+  .dash-lamp {
+    background: #111827;
+    border: 2px solid #334155;
+    border-radius: 16px;
+    padding: clamp(12px, 2vh, 20px) 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .dash-lamp:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .dash-lamp.active.sev-red { border-color: #ef4444; background: rgba(239, 68, 68, 0.18); box-shadow: 0 0 22px rgba(239, 68, 68, 0.45); }
+  .dash-lamp.active.sev-amber { border-color: #f59e0b; background: rgba(245, 158, 11, 0.18); box-shadow: 0 0 22px rgba(245, 158, 11, 0.4); }
+  .lamp-icon { font-size: clamp(2rem, 4.2vh, 2.8rem); line-height: 1; }
+  .lamp-name { font-size: clamp(0.95rem, 1.55vh, 1.12rem); font-weight: 900; color: #f8fafc; }
+  .lamp-sev { font-size: 0.8rem; font-weight: 900; padding: 2px 9px; border-radius: 999px; }
+  .sev-red .lamp-sev { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
+  .sev-amber .lamp-sev { background: rgba(245, 158, 11, 0.25); color: #fde047; }
+  .triage-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .triage-red { background: #dc2626; color: #fff; }
+  .triage-amber { background: #d97706; color: #fff; }
+
+  /* ===== STEP 3：輪胎 DOT 解碼器＋胎壓滑桿 ===== */
+  .dot-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .dot-input {
+    background: #0b1220;
+    border: 2px solid var(--accent);
+    color: #fde047;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 1.65rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    width: 150px;
+    text-align: center;
+    padding: 6px 10px;
+    border-radius: 12px;
+  }
+  .slider-wrap { width: 100%; margin-top: 8px; }
+  .slider-wrap input[type=range] { width: 100%; accent-color: #f59e0b; height: 8px; cursor: pointer; }
+
+  /* ===== STEP 4：跨接救車＆對角鎖螺帽模擬器 ===== */
+  .sim-status-bar {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-size: clamp(0.96rem, 1.6vh, 1.12rem);
+    font-weight: 800;
+    color: #fde047;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .sim-status-bar.err { border-color: #ef4444; background: rgba(239, 68, 68, 0.22); color: #fecaca; animation: shake 0.35s; }
+  .sim-status-bar.ok { border-color: #22c55e; background: rgba(34, 197, 94, 0.22); color: #bbf7d0; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .term-btn { cursor: pointer; }
+  .term-btn:hover circle { stroke-width: 5; }
+
+  /* ===== STEP 5：除霧中控台＆快問快答 ===== */
+  .windshield-box {
+    width: 100%;
+    height: clamp(230px, 42vh, 360px);
+    border-radius: 16px;
+    border: 3px solid #475569;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 42%, #334155 43%, #1e293b 100%);
+  }
+  .fog-layer {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(226, 232, 240, 0.94), rgba(203, 213, 225, 0.98));
+    backdrop-filter: blur(12px);
+    transition: opacity 0.6s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #334155;
+    pointer-events: none;
+  }
+  .ac-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ac-btn {
+    background: var(--bg-card-soft);
+    border: 2px solid var(--border);
+    color: #e2e8f0;
+    padding: 13px 12px;
+    border-radius: 12px;
+    font-size: clamp(1rem, 1.7vh, 1.18rem);
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ac-btn.on {
+    background: linear-gradient(135deg, #0284c7, #16a34a);
+    border-color: #86efac;
+    color: #fff;
+    box-shadow: 0 0 16px rgba(34, 197, 94, 0.4);
+  }
+
+  /* 測驗區 */
+  .quiz-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: clamp(16px, 2.2vh, 24px);
+    max-width: 1060px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .quiz-progress { font-weight: 900; color: var(--accent); font-size: 1.14rem; }
+  .quiz-score { background: rgba(34, 197, 94, 0.18); color: #86efac; padding: 4px 12px; border-radius: 999px; font-weight: 900; }
+  .quiz-q { font-size: clamp(1.3rem, 2.35vh, 1.68rem); font-weight: 900; line-height: 1.4; margin-bottom: 14px; }
+  .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 680px) { .quiz-opts { grid-template-columns: 1fr; } }
+  .opt-btn {
+    background: var(--bg-card-soft);
+    border: 2px solid var(--border);
+    color: #fff;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: clamp(1.04rem, 1.78vh, 1.24rem);
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .opt-btn.correct { background: rgba(34, 197, 94, 0.25); border-color: #22c55e; color: #dcfce7; }
+  .opt-btn.wrong { background: rgba(239, 68, 68, 0.25); border-color: #ef4444; color: #fee2e2; }
+  .quiz-exp {
+    display: none;
+    background: rgba(15, 23, 42, 0.88);
+    border-left: 4px solid var(--amber);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: clamp(1.02rem, 1.72vh, 1.22rem);
+    line-height: 1.54;
+    margin-bottom: 12px;
+  }
+  .quiz-exp.show { display: block; animation: fadeIn 0.25s ease; }
+
+  /* 彈窗：影片、破冰 */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    background: rgba(2, 6, 23, 0.82);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+  .modal-box {
+    background: linear-gradient(155deg, #1e293b, #0f172a);
+    border: 2px solid rgba(56, 189, 248, 0.55);
+    border-radius: 20px;
+    width: min(760px, 94vw);
+    padding: 22px 26px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  }
+  .video-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  @media (max-width: 680px) { .video-list { grid-template-columns: 1fr; } }
+  .video-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-decoration: none;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #fff;
+    transition: all 0.18s;
+  }
+  .video-link:hover { border-color: var(--amber); transform: translateY(-2px); }
+  .video-link strong { color: #fde047; font-size: 1rem; }
+  .video-link span { color: #94a3b8; font-size: 0.84rem; }
+
+  .icebreaker-q { font-size: clamp(1.25rem, 2.3vh, 1.56rem); font-weight: 900; color: #fff; line-height: 1.48; margin: 14px 0; }
+  .icebreaker-tip {
+    background: rgba(245, 158, 11, 0.14);
+    border-left: 4px solid var(--amber);
+    color: #fde68a;
+    padding: 12px 16px;
+    border-radius: 0 12px 12px 0;
+    font-size: 1.06rem;
+    line-height: 1.58;
+    display: none;
+    margin-bottom: 14px;
+  }
+  .icebreaker-tip.show { display: block; }
+
+  /* 🎯 雷射筆 */
+  body.laser-mode, body.laser-mode * { cursor: none !important; }
+  .laser-dot {
+    position: fixed;
+    top: 0; left: 0;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #ff2a2a 42%, rgba(239, 68, 68, 0.85) 70%, rgba(239, 68, 68, 0) 100%);
+    box-shadow: 0 0 8px 3px rgba(255, 42, 42, 0.9), 0 0 22px 8px rgba(239, 68, 68, 0.55);
+    pointer-events: none;
+    z-index: 10002;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+  body.laser-mode .laser-dot.visible { opacity: 1; }
+  .laser-ripple {
+    position: fixed;
+    width: 16px; height: 16px;
+    margin-left: -8px; margin-top: -8px;
+    border-radius: 50%;
+    border: 2.5px solid #ff4d4d;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.75);
+    pointer-events: none;
+    z-index: 10001;
+    animation: laserRippleAnim 0.48s ease-out forwards;
+  }
+  @keyframes laserRippleAnim {
+    0% { transform: scale(0.8); opacity: 0.95; }
+    100% { transform: scale(3.4); opacity: 0; }
+  }
+
+  footer {
+    flex-shrink: 0;
+    background: rgba(15, 23, 42, 0.96);
+    border-top: 1px solid var(--border);
+    padding: 6px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .foot-nav { display: flex; gap: 8px; }
+  @media (max-width: 1180px) { .brand-badge, .nav-time { display: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">UNIT 04・30–40分</span>
+    <h1>車輛簡易保養與故障自救</h1>
+  </div>
+  <nav class="nav-steps" aria-label="課程關卡">
+    <button class="nav-btn active" onclick="goStep(0)">1. 引擎室巡檢 <span class="nav-time">7分</span></button>
+    <button class="nav-btn" onclick="goStep(1)">2. 儀表急診室 <span class="nav-time">6分</span></button>
+    <button class="nav-btn" onclick="goStep(2)">3. 輪胎解碼 <span class="nav-time">7分</span></button>
+    <button class="nav-btn" onclick="goStep(3)">4. 救車＆備胎 <span class="nav-time">10分</span></button>
+    <button class="nav-btn" onclick="goStep(4)">5. 除霧＆搶答 <span class="nav-time">6分</span></button>
+  </nav>
+  <div class="header-tools">
+    <button class="tool-btn video-btn" onclick="openVideos()" title="開啟原課程延伸 YouTube 示範影片">🎬 延伸影片</button>
+    <button class="tool-btn red-toggle" id="laserToggleBtn" onclick="toggleLaserMode()" title="雷射筆（快捷鍵：L）">🎯 雷射筆</button>
+    <button class="tool-btn" onclick="openIcebreaker()" title="破冰提問">🎲 破冰</button>
+    <button class="tool-btn red-toggle" id="redFocusBtn" onclick="toggleRedFocus()" title="紅字透視（快捷鍵：R）">🔴 紅字</button>
+    <button class="tool-btn" onclick="toggleFullscreen()">⛶</button>
+    <div class="timer-box" title="可切換 30 分或 40 分倒數">
+      <span class="timer-display" id="timerDisplay">40:00</span>
+      <button class="timer-btn" id="timerToggle" onclick="toggleTimer()">開始</button>
+      <button class="timer-btn" id="timerPresetBtn" onclick="switchTimerPreset()">切30分</button>
+      <button class="timer-btn" onclick="resetTimer()">重設</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== STEP 1：引擎室「五油三水」熱點巡檢台 ==================== -->
+  <section class="section active" id="step-0">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 1｜日常保養核心：保養絕對不是「只換機油」！（建議 6–8 分鐘）</div>
+        <h2 class="section-title">打開引擎蓋一片霧煞煞？點擊發光熱點完成「五油三水」巡檢！</h2>
+      </div>
+      <div style="font-size:0.95rem; font-weight:900; color:#86efac;" id="hsProgress">巡檢進度：1 / 6</div>
+    </div>
+
+    <div class="stage-2col">
+      <div class="canvas-box">
+        <svg viewBox="0 0 560 360" aria-label="引擎室熱點檢修圖">
+          <!-- 車頭外框與引擎室 -->
+          <rect x="20" y="18" width="520" height="324" rx="28" fill="#111827" stroke="#475569" stroke-width="3"/>
+          <rect x="40" y="38" width="480" height="284" rx="18" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+          <!-- 引擎本體 -->
+          <rect x="195" y="108" width="170" height="145" rx="16" fill="#334155" stroke="#64748b" stroke-width="3"/>
+          <text x="280" y="176" text-anchor="middle" fill="#cbd5e1" font-size="18" font-weight="900">ENGINE 引擎本體</text>
+          <text x="280" y="200" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700">點擊 6 個發光熱點檢查</text>
+          <!-- 水箱排 -->
+          <rect x="120" y="48" width="320" height="28" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <text x="280" y="67" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="900">散熱水箱（高溫高壓區）</text>
+
+          <!-- 熱點 0：機油尺 -->
+          <g class="hotspot-btn" onclick="selectHotspot(0)">
+            <circle cx="235" cy="128" r="18" fill="none" stroke="#f59e0b" stroke-width="3" class="hs-ring"/>
+            <circle cx="235" cy="128" r="18" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
+            <text x="235" y="133" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="900">機油</text>
+          </g>
+          <!-- 熱點 1：煞車油壺 -->
+          <g class="hotspot-btn" onclick="selectHotspot(1)">
+            <circle cx="430" cy="245" r="18" fill="none" stroke="#ef4444" stroke-width="3" class="hs-ring"/>
+            <circle cx="430" cy="245" r="18" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
+            <text x="430" y="250" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">煞車</text>
+          </g>
+          <!-- 熱點 2：冷卻副水箱 -->
+          <g class="hotspot-btn" onclick="selectHotspot(2)">
+            <circle cx="135" cy="120" r="18" fill="none" stroke="#38bdf8" stroke-width="3" class="hs-ring"/>
+            <circle cx="135" cy="120" r="18" fill="#0284c7" stroke="#fff" stroke-width="2.5"/>
+            <text x="135" y="125" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">冷卻</text>
+          </g>
+          <!-- 熱點 3：電瓶 -->
+          <g class="hotspot-btn" onclick="selectHotspot(3)">
+            <circle cx="440" cy="130" r="18" fill="none" stroke="#a855f7" stroke-width="3" class="hs-ring"/>
+            <rect x="405" y="102" width="70" height="54" rx="10" fill="#4c1d95" stroke="#c084fc" stroke-width="2.5"/>
+            <text x="440" y="126" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">🔋 電瓶</text>
+            <text x="440" y="144" text-anchor="middle" fill="#fde047" font-size="11" font-weight="900">+　　-</text>
+          </g>
+          <!-- 熱點 4：雨刷水 -->
+          <g class="hotspot-btn" onclick="selectHotspot(4)">
+            <circle cx="115" cy="252" r="18" fill="none" stroke="#22c55e" stroke-width="3" class="hs-ring"/>
+            <circle cx="115" cy="252" r="18" fill="#16a34a" stroke="#fff" stroke-width="2.5"/>
+            <text x="115" y="257" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">雨刷</text>
+          </g>
+          <!-- 熱點 5：定期保養＆其他油水 -->
+          <g class="hotspot-btn" onclick="selectHotspot(5)">
+            <rect x="200" y="274" width="160" height="36" rx="10" fill="#0f766e" stroke="#5eead4" stroke-width="2"/>
+            <text x="280" y="297" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">📅 定期保養週期</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="detail-box">
+        <div class="check-pills" id="hsPills"></div>
+        <div class="panel-card" id="hsCard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 2：儀表板「亮燈急診室」 ==================== -->
+  <section class="section" id="step-1">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 2｜行車中異常判讀（建議 5–7 分鐘）</div>
+        <h2 class="section-title">儀表板突然亮燈！全班搶答：「要立刻停車」還是「開去修車廠」？</h2>
+      </div>
+    </div>
+
+    <div class="stage-2col">
+      <div class="canvas-box" style="justify-content:space-between; gap:12px;">
+        <div style="font-size:0.95rem; color:#94a3b8; font-weight:800;">👇 點擊儀表板警示燈，判斷危機等級（紅燈＝立即停車／黃燈＝儘速檢修）</div>
+        <div class="dash-grid" id="dashGrid"></div>
+        <div style="width:100%; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.4); border-radius:10px; padding:8px 12px; font-size:0.94rem; color:#fde68a; font-weight:800;">
+          👃 車外異常也要警覺：聞到<b>焦味／看到白煙</b>（可能是煞車咬死、引擎室漏油或排氣管漏氣），請立即安全靠邊停車檢查！
+        </div>
+      </div>
+
+      <div class="detail-box">
+        <div class="panel-card" id="dashDetail"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 3：輪胎出廠密碼解碼器＋胎壓/胎紋風險滑桿 ==================== -->
+  <section class="section" id="step-2">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 3｜75% 的爆胎來自不正常胎壓！（建議 6–8 分鐘）</div>
+        <h2 class="section-title">輪胎也會過期！現場解碼胎邊 4 碼數字＋拖動看胎壓風險</h2>
+      </div>
+    </div>
+
+    <div class="stage-2col">
+      <!-- 左：DOT 4碼解碼器 -->
+      <div class="panel-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+        <div>
+          <h3>🔢 輪胎出廠年份解碼器（胎邊 DOT 後 4 碼）</h3>
+          <p class="sim-detail" style="margin-bottom:10px;">前 2 碼＝<b>第幾週</b>，後 2 碼＝<b>西元年份</b>！請輸入 4 碼數字或按隨機抽考：</p>
+          <div class="dot-row">
+            <input type="text" class="dot-input" id="dotInput" maxlength="4" value="0424" oninput="decodeDOT()" aria-label="輸入輪胎4碼" />
+            <button class="ghost-btn" onclick="setDOT('4212')">例：4212</button>
+            <button class="ghost-btn" onclick="setDOT('0424')">例：0424</button>
+            <button class="cta-btn" style="padding:8px 14px; font-size:0.9rem;" onclick="randomDOT()">🎲 隨機抽考</button>
+          </div>
+          <div id="dotResult" style="background:#0b1220; border:2px solid var(--accent); border-radius:12px; padding:12px 15px; font-size:clamp(1.06rem,1.85vh,1.28rem); line-height:1.55;"></div>
+        </div>
+        <div style="background:rgba(239,68,68,0.14); border-left:4px solid #ef4444; padding:10px 14px; border-radius:0 10px 10px 0; font-size:clamp(0.96rem,1.6vh,1.14rem); line-height:1.5;">
+          ⚠️ <b>胎紋法規紅線</b>：汽車胎紋深度不得低於磨耗指示平台（<b>TWI，1.6mm</b>）！輪胎橡膠約 <b>5 年以上</b>即可能老化龜裂，就算胎紋還在也要檢查。
+        </div>
+      </div>
+
+      <!-- 右：胎壓互動風險滑桿 -->
+      <div class="panel-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+        <div>
+          <h3>🎚️ 互動胎壓風險模擬（拖動滑桿看胎面變化）</h3>
+          <div class="slider-wrap">
+            <input type="range" id="psiSlider" min="18" max="50" value="34" oninput="updatePSI(this.value)" />
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; color:#94a3b8; font-weight:800; margin-top:4px;">
+              <span>18 PSI（嚴重缺氣）</span>
+              <span style="color:#86efac;">32–36 PSI（標準區間）</span>
+              <span>50 PSI（胎壓過高）</span>
+            </div>
+          </div>
+        </div>
+        <div id="psiVisual" style="background:#0b1220; border-radius:14px; padding:12px; text-align:center;"></div>
+        <div id="psiText" class="sim-detail"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 4：路上拋錨自救雙模擬（跨接救車＋換備胎） ==================== -->
+  <section class="section" id="step-3">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 4｜突發故障實作模擬（建議 8–10 分鐘）</div>
+        <h2 class="section-title">電瓶沒電怎麼救？爆胎換備胎螺帽怎麼鎖？直接上台動手點！</h2>
+      </div>
+    </div>
+
+    <div class="sub-tabs">
+      <button class="sub-btn active" onclick="selectSub('s4', 0, this)">⚡ 模擬一：跨接救車「4 步驟接線模擬器」</button>
+      <button class="sub-btn" onclick="selectSub('s4', 1, this)">🛞 模擬二：爆胎處置＆換備胎「對角鎖螺帽模擬器」</button>
+    </div>
+
+    <!-- s4-0：跨接救車接線模擬器 -->
+    <div class="sub-panel active" id="s4-0">
+      <div class="sim-status-bar" id="jumpBar">
+        <span id="jumpMsg">👆 依正確順序點擊下方 4 個接點完成跨接（目前要接：第 1 步）</span>
+        <button class="ghost-btn" onclick="resetJump()">🔄 重新接線</button>
+      </div>
+      <div class="stage-2col">
+        <div class="canvas-box">
+          <svg viewBox="0 0 560 300" id="jumpSvg">
+            <!-- 救援車電瓶 -->
+            <rect x="30" y="65" width="195" height="165" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="127" y="96" text-anchor="middle" fill="#7dd3fc" font-size="16" font-weight="900">🚗 救援車（發動中）</text>
+            <!-- 救援正極 -->
+            <g class="term-btn" onclick="pickJump(1)">
+              <circle cx="80" cy="155" r="24" fill="#dc2626" stroke="#fecaca" stroke-width="3"/>
+              <text x="80" y="162" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">＋</text>
+              <text x="80" y="200" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="900">救援車正極</text>
+            </g>
+            <!-- 救援負極 -->
+            <g class="term-btn" onclick="pickJump(3)">
+              <circle cx="175" cy="155" r="24" fill="#334155" stroke="#cbd5e1" stroke-width="3"/>
+              <text x="175" y="162" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">－</text>
+              <text x="175" y="200" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="900">救援車負極</text>
+            </g>
+
+            <!-- 被救車電瓶 -->
+            <rect x="315" y="65" width="215" height="165" rx="16" fill="#1e293b" stroke="#f59e0b" stroke-width="3"/>
+            <text x="422" y="96" text-anchor="middle" fill="#fde047" font-size="16" font-weight="900">🪫 沒電被救車（熄火）</text>
+            <!-- 被救正極 -->
+            <g class="term-btn" onclick="pickJump(2)">
+              <circle cx="368" cy="155" r="24" fill="#dc2626" stroke="#fecaca" stroke-width="3"/>
+              <text x="368" y="162" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">＋</text>
+              <text x="368" y="200" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="900">被救車正極</text>
+            </g>
+            <!-- 錯誤誘餌：被救負極 -->
+            <g class="term-btn" onclick="pickJump(-1)">
+              <circle cx="440" cy="155" r="20" fill="#1f2937" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="440" y="161" text-anchor="middle" fill="#94a3b8" font-size="18" font-weight="900">－</text>
+              <text x="440" y="196" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">沒電負極</text>
+            </g>
+            <!-- 正確第4步：車體搭鐵 -->
+            <g class="term-btn" onclick="pickJump(4)">
+              <rect x="468" y="128" width="52" height="54" rx="10" fill="#0f766e" stroke="#5eead4" stroke-width="2.5"/>
+              <text x="494" y="152" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">車體</text>
+              <text x="494" y="170" text-anchor="middle" fill="#fde047" font-size="12" font-weight="900">搭鐵</text>
+              <text x="494" y="200" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="900">引擎吊耳</text>
+            </g>
+
+            <!-- 動態畫線層 -->
+            <path id="wireRed" d="M80 130 Q224 12 368 130" fill="none" stroke="#ef4444" stroke-width="7" stroke-linecap="round" style="display:none;"/>
+            <path id="wireBlack" d="M175 180 Q334 295 494 182" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" style="display:none;"/>
+          </svg>
+        </div>
+
+        <div class="detail-box">
+          <div class="panel-card">
+            <h3>🔋 接電救車保命口訣（防燒電腦！）</h3>
+            <ul class="info-list">
+              <li><b>接線順序（1→2→3→4）</b>：① 紅線夾<span class="hl">救援車＋</span> → ② 紅線夾<span class="hl">被救車＋</span> → ③ 黑線夾<span class="hl">救援車－</span> → ④ 黑線夾<span class="hl-red">被救車車體金屬搭鐵</span>（如引擎吊耳，勿直接夾沒電負極防電弧火花！）。</li>
+              <li><b>充電與拆線</b>：救援車輕踩油門至約 <b>2,000 rpm</b> 補電後發動被救車；成功後依反向 <span class="hl-red">4 → 3 → 1 → 2</span> 拆除！</li>
+              <li><b>電瓶壽命約 2–3 年</b>：避免短途開開停停，每趟開 20–30 分鐘才夠充電；路邊停等打 N 檔拉手煞車，別一直踩煞車燈耗電。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- s4-1：爆胎＆換備胎對角鎖螺帽模擬器 -->
+    <div class="sub-panel" id="s4-1">
+      <div class="sim-status-bar" id="lugBar">
+        <span id="lugMsg">🔩 點擊下方輪圈上的 5 顆螺帽，示範「星形對角鎖緊」（請從 1 號開始）</span>
+        <button class="ghost-btn" onclick="resetLugs()">🔄 重鎖螺帽</button>
+      </div>
+      <div class="stage-2col">
+        <div class="canvas-box">
+          <svg viewBox="0 0 360 320" id="lugSvg">
+            <circle cx="180" cy="160" r="138" fill="#1e293b" stroke="#64748b" stroke-width="18"/>
+            <circle cx="180" cy="160" r="95" fill="#334155" stroke="#94a3b8" stroke-width="4"/>
+            <circle cx="180" cy="160" r="24" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+            <g id="lugLines"></g>
+            <g id="lugNodes"></g>
+          </svg>
+        </div>
+
+        <div class="detail-box">
+          <div class="panel-card">
+            <h3>🛞 爆胎當下＆換備胎 4 大鐵律</h3>
+            <ul class="info-list">
+              <li><b>爆胎當下絕不急煞！</b>：<span class="hl-red">緊握方向盤、鬆開油門</span>、開雙黃燈順順滑行靠邊，入 P 檔拉手煞車熄火，放三角警告牌，<b>全車乘客一律下車</b>。</li>
+              <li><b>換胎關鍵順序</b>：車子還平放地面時，先逆時針<span class="hl-red">微鬆螺帽一圈（不可拆下）</span> → 千斤頂頂高再拆下輪胎 → <b>舊胎平墊車底旁防滑落保命</b>！</li>
+              <li><b>對角鎖緊</b>：螺帽錐度朝內，分次以<span class="hl">星形對角鎖緊</span>（切忌用全身重力猛踩扳手）。</li>
+              <li><b>備胎限速紅線</b>：備胎尺寸小一號，時速<span class="hl-red">切勿超過 80 公里/小時</span>，儘速開去補胎換胎！</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 5：車內除霧中控台模擬＋5 題壓軸搶答 ==================== -->
+  <section class="section" id="step-4">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">STEP 5｜生活救急小神招＆總複習（建議 5–7 分鐘）</div>
+        <h2 class="section-title">下雨起霧看不見怎麼按？最後 5 題快問快答一次帶走！</h2>
+      </div>
+    </div>
+
+    <div class="sub-tabs">
+      <button class="sub-btn active" onclick="selectSub('s5', 0, this)">❄️ 模擬三：車內前擋「一鍵除霧中控台」＋雨刷／水箱蓋</button>
+      <button class="sub-btn" onclick="selectSub('s5', 1, this)">🏆 壓軸 5 題實戰快問快答</button>
+    </div>
+
+    <!-- s5-0：車內除霧中控台 -->
+    <div class="sub-panel active" id="s5-0">
+      <div class="stage-2col">
+        <div class="canvas-box" style="gap:10px;">
+          <div class="windshield-box">
+            <!-- 清晰道路背景 -->
+            <svg viewBox="0 0 400 220" style="width:100%; height:100%;">
+              <polygon points="165,95 235,95 320,220 80,220" fill="#475569"/>
+              <line x1="200" y1="100" x2="200" y2="220" stroke="#fde047" stroke-width="5" stroke-dasharray="14 10"/>
+              <circle cx="330" cy="42" r="22" fill="#fde047"/>
+              <text x="200" y="65" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="900">✨ 前方視線清晰安全！</text>
+            </svg>
+            <div class="fog-layer" id="fogLayer">🌫️ 擋風玻璃起霧中…快按右側中控鍵！</div>
+          </div>
+          <div style="width:100%; display:flex; justify-content:space-between; align-items:center; font-size:0.95rem; font-weight:800; color:#7dd3fc;">
+            <span id="fogStatus">目前除霧進度：0 / 4（霧氣濃重）</span>
+            <button class="ghost-btn" onclick="resetFog()">🔄 重新起霧</button>
+          </div>
+        </div>
+
+        <div class="detail-box">
+          <div class="panel-card">
+            <h3>🎛️ 點擊中控台按鈕，立刻消除車內霧氣！</h3>
+            <div class="ac-btn-grid" id="acBtns">
+              <button class="ac-btn" onclick="toggleAC(0, this)">❄️ 開啟冷氣 A/C</button>
+              <button class="ac-btn" onclick="toggleAC(1, this)">🌬️ 切換「外循環」</button>
+              <button class="ac-btn" onclick="toggleAC(2, this)">⬆️ 按下前擋除霧鍵</button>
+              <button class="ac-btn" onclick="toggleAC(3, this)">🪟 微開對角車窗</button>
+            </div>
+          </div>
+          <div class="panel-card" style="padding:12px 16px;">
+            <ul class="info-list">
+              <li><b>🌧️ 雨刷噴水孔堵住</b>：聽得到馬達聲卻不噴水 → 用<span class="hl">大頭針疏通噴孔</span>並調整角度；若無馬達聲則須進廠檢修馬達。</li>
+              <li><b>🔥 水箱蓋高壓警告</b>：水溫過高時<span class="hl-red">嚴禁立刻轉開水箱蓋</span>，滾燙高壓蒸氣會瞬間噴出造成嚴重燙傷！</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- s5-1：5 題壓軸搶答 -->
+    <div class="sub-panel" id="s5-1">
+      <div class="quiz-wrap">
+        <div class="quiz-top">
+          <span class="quiz-progress" id="quizProgress">第 1 / 5 題</span>
+          <span class="quiz-score" id="quizScore">目前答對：0 題</span>
+        </div>
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-opts" id="quizOpts"></div>
+        <div class="quiz-exp" id="quizExp"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <button class="ghost-btn" onclick="restartQuiz()">🔄 重新測驗</button>
+          <button class="cta-btn" id="nextQBtn" style="display:none;" onclick="nextQuestion()">下一題 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>🔧 道安講習 UNIT 04《車輛簡易保養與故障自救》｜鍵盤 ← / → 換關・L 雷射筆・R 紅字透視</div>
+  <div class="foot-nav">
+    <button class="ghost-btn" onclick="prevStep()">← 上一關</button>
+    <button class="ghost-btn" onclick="nextStep()">下一關 →</button>
+  </div>
+</footer>
+
+<!-- 🎬 延伸參考影片彈窗 -->
+<div class="modal-backdrop" id="videoModal" onclick="if(event.target===this) closeVideos()" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="brand-badge" style="background:linear-gradient(135deg,#f59e0b,#ea580c); font-size:0.9rem; padding:4px 12px;">🎬 原課程延伸參考影片＆查詢工具</span>
+      <button class="ghost-btn" onclick="closeVideos()">✕ 關閉 (ESC)</button>
+    </div>
+    <div class="video-list">
+      <a class="video-link" href="https://www.youtube.com/watch?v=xTD61QjfL08" target="_blank" rel="noopener noreferrer">
+        <strong>💥 爆胎的真實情況（YouTube）↗</strong>
+        <span>看高速爆胎時車身偏移與正確穩住方向盤示範</span>
+      </a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=2s9m-xoRGRY" target="_blank" rel="noopener noreferrer">
+        <strong>🛞 輪胎更換 DIY 完整步驟（YouTube）↗</strong>
+        <span>千斤頂頂高、輪胎墊車底與對角鎖螺帽教學</span>
+      </a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=nYtnhuRI3wI" target="_blank" rel="noopener noreferrer">
+        <strong>🌧️ 如何自己更換雨刷片（YouTube）↗</strong>
+        <span>免花大錢進廠，3 分鐘自己換新雨刷</span>
+      </a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=Ljp6NW5mVTA" target="_blank" rel="noopener noreferrer">
+        <strong>🔧 一般鐵骨雨刷更換示範（YouTube）↗</strong>
+        <span>傳統 U 型鐵骨雨刷卡榫拆裝教學</span>
+      </a>
+      <a class="video-link" href="https://www.youtube.com/watch?v=VFHXHVrsmNI" target="_blank" rel="noopener noreferrer">
+        <strong>🔥 水箱蓋耐高溫、高壓原理（YouTube）↗</strong>
+        <span>為什麼熱車絕對不能隨便轉開壓力式水箱蓋</span>
+      </a>
+      <a class="video-link" href="https://www.gs-battery.com.tw/automotive-spec-1_new.php" target="_blank" rel="noopener noreferrer">
+        <strong>🔋 統力電池規格查詢網站 ↗</strong>
+        <span>查詢愛車適用電瓶型號、AH 容量與 CCA 冷啟動值</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- 🎲 破冰提問彈窗 -->
+<div class="modal-backdrop" id="icebreakerModal" onclick="if(event.target===this) closeIcebreaker()" role="dialog" aria-modal="true">
+  <div class="modal-box" style="border-color:rgba(245,158,11,0.65);">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="brand-badge" style="font-size:0.86rem; padding:4px 12px;">🎲 現場破冰快閃提問</span>
+      <button class="ghost-btn" onclick="closeIcebreaker()">✕ 關閉</button>
+    </div>
+    <div class="icebreaker-q" id="icebreakerQ"></div>
+    <div class="icebreaker-tip" id="icebreakerTip"></div>
+    <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+      <button class="ghost-btn" id="toggleIceTipBtn" onclick="toggleIceTip()">💡 顯示講師接話提示</button>
+      <button class="cta-btn" style="padding:9px 18px;" onclick="nextIcebreaker()">🎲 再抽一題！</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🎯 投影雷射筆 -->
+<div class="laser-dot" id="laserDot" aria-hidden="true"></div>
+
+<script>
+  // ===== 導覽與 30/40 分彈性計時器 =====
+  let currentStep = 0;
+  function goStep(idx) {
+    currentStep = Math.max(0, Math.min(4, idx));
+    document.querySelectorAll('.section').forEach((s, i) => s.classList.toggle('active', i === currentStep));
+    document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', i === currentStep));
+  }
+  function nextStep() { if (currentStep < 4) goStep(currentStep + 1); }
+  function prevStep() { if (currentStep > 0) goStep(currentStep - 1); }
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+  function selectSub(prefix, idx, btn) {
+    btn.parentElement.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll(`[id^="${prefix}-"]`).forEach((p, i) => p.classList.toggle('active', i === idx));
+  }
+
+  let presetMins = 40, timeLeft = 40 * 60, timerId = null;
+  function renderTimer() {
+    const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+    const s = String(timeLeft % 60).padStart(2, '0');
+    const el = document.getElementById('timerDisplay');
+    el.textContent = `${m}:${s}`;
+    el.style.color = timeLeft <= 300 ? '#ef4444' : '#f59e0b';
+  }
+  function toggleTimer() {
+    const btn = document.getElementById('timerToggle');
+    if (timerId) { clearInterval(timerId); timerId = null; btn.textContent = '繼續'; }
+    else {
+      timerId = setInterval(() => {
+        if (timeLeft > 0) { timeLeft--; renderTimer(); }
+        else { clearInterval(timerId); timerId = null; btn.textContent = '時間到'; }
+      }, 1000);
+      btn.textContent = '暫停';
+    }
+  }
+  function resetTimer() {
+    clearInterval(timerId); timerId = null; timeLeft = presetMins * 60;
+    document.getElementById('timerToggle').textContent = '開始';
+    renderTimer();
+  }
+  function switchTimerPreset() {
+    presetMins = presetMins === 40 ? 30 : 40;
+    document.getElementById('timerPresetBtn').textContent = presetMins === 40 ? '切30分' : '切40分';
+    resetTimer();
+  }
+
+  // ===== 雷射筆（L）、紅字透視（R）、影片、破冰 =====
+  const laserDot = document.getElementById('laserDot');
+  function toggleLaserMode() {
+    const on = document.body.classList.toggle('laser-mode');
+    const btn = document.getElementById('laserToggleBtn');
+    btn.classList.toggle('active', on);
+    btn.textContent = on ? '🎯 雷射筆：開' : '🎯 雷射筆';
+    if (!on) laserDot.classList.remove('visible');
+  }
+  document.addEventListener('mousemove', (e) => {
+    if (!document.body.classList.contains('laser-mode')) return;
+    laserDot.style.transform = `translate3d(${e.clientX - 8}px, ${e.clientY - 8}px, 0)`;
+    laserDot.classList.add('visible');
+  });
+  document.addEventListener('mouseleave', () => laserDot.classList.remove('visible'));
+  document.addEventListener('mousedown', (e) => {
+    if (!document.body.classList.contains('laser-mode')) return;
+    const r = document.createElement('div');
+    r.className = 'laser-ripple';
+    r.style.left = `${e.clientX}px`; r.style.top = `${e.clientY}px`;
+    document.body.appendChild(r);
+    setTimeout(() => r.remove(), 500);
+  });
+  function toggleRedFocus() {
+    const on = document.body.classList.toggle('red-focus-mode');
+    const btn = document.getElementById('redFocusBtn');
+    btn.classList.toggle('active', on);
+    btn.textContent = on ? '🔴 紅字：開' : '🔴 紅字';
+  }
+  function openVideos() { document.getElementById('videoModal').classList.add('open'); }
+  function closeVideos() { document.getElementById('videoModal').classList.remove('open'); }
+
+  const ICEBREAKERS = [
+    { q: "Q1：大家每次把汽機車牽去保養廠，是不是只跟老闆說一句「老闆，幫我換機油就好」？還記得上次換煞車油是幾年前嗎？", tip: "💡 講師接話：超多人拋錨都喊「我有保養啊！」，結果從頭到尾只換機油！煞車油吸水變質會產生氣阻失靈，比沒換機油更要命。" },
+    { q: "Q2：高速公路開到時速 100 突然「砰！」一聲爆胎，你的右腳第一反應會不會「死命踩死煞車」？", tip: "💡 講師接話：爆胎急煞＋猛打方向盤＝翻車頭號元凶！一定要雙手握緊方向盤、鬆開油門順順滑行靠邊。" },
+    { q: "Q3：你車子半路沒電要請朋友跨接救車，那 4 個紅黑夾子應該先夾哪一顆、最後夾哪裡？", tip: "💡 講師接話：順序接錯可是會噴火花甚至燒毀行車電腦！等等第 4 關讓大家直接上螢幕親手接線試試看！" },
+    { q: "Q4：下雨天車內起霧整片白茫茫，你會開「內循環」還是「外循環」？要開冷氣還是熱風？", tip: "💡 講師接話：最快神招＝開 A/C 冷氣＋切外循環＋按前擋除霧鍵＋微開對角窗！等等第 5 關直接在中控台按給大家看。" }
+  ];
+  let iceIdx = -1;
+  function showIce(idx) {
+    iceIdx = idx % ICEBREAKERS.length;
+    document.getElementById('icebreakerQ').textContent = ICEBREAKERS[iceIdx].q;
+    const t = document.getElementById('icebreakerTip');
+    t.textContent = ICEBREAKERS[iceIdx].tip; t.classList.remove('show');
+    document.getElementById('toggleIceTipBtn').textContent = '💡 顯示講師接話提示';
+  }
+  function openIcebreaker() { showIce(iceIdx < 0 ? 0 : iceIdx + 1); document.getElementById('icebreakerModal').classList.add('open'); }
+  function closeIcebreaker() { document.getElementById('icebreakerModal').classList.remove('open'); }
+  function nextIcebreaker() { showIce(iceIdx + 1); }
+  function toggleIceTip() {
+    const shown = document.getElementById('icebreakerTip').classList.toggle('show');
+    document.getElementById('toggleIceTipBtn').textContent = shown ? '🙈 隱藏接話提示' : '💡 顯示講師接話提示';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    const vidOpen = document.getElementById('videoModal').classList.contains('open');
+    const iceOpen = document.getElementById('icebreakerModal').classList.contains('open');
+    if (e.key === 'Escape') { if (vidOpen) closeVideos(); if (iceOpen) closeIcebreaker(); return; }
+    if (e.key === 'l' || e.key === 'L') { toggleLaserMode(); return; }
+    if (e.key === 'r' || e.key === 'R') { toggleRedFocus(); return; }
+    if (vidOpen || iceOpen) return;
+    if (e.key === 'ArrowRight') nextStep();
+    if (e.key === 'ArrowLeft') prevStep();
+  });
+
+  // ===== STEP 1：引擎室 6 熱點 =====
+  const HOTSPOTS = [
+    { name: "🛢️ 引擎機油", title: "1. 引擎機油（油量＆油質）", body: "• 抽出機油尺擦乾淨再插回，確認油面落在 <b>上限（F）與下限（L）</b>之間。<br/>• 儀表板機油紅燈亮起＝<strong>機油壓力不足</strong>，必須立刻靠邊熄火，切勿硬開縮缸！<br/>• 記得：加油時務必將引擎熄火。" },
+    { name: "🛑 煞車油", title: "2. 煞車油（最常被忽略的保命油！）", body: "• 正常為清澈透亮金黃色；若變暗沉代表變質或橡膠皮碗受損。<br/>• <strong>含水量過高會降低沸點</strong>，連續下坡煞車容易產生<strong>「氣阻現象」導致煞車完全失靈</strong>！務必依週期回廠檢測更換。" },
+    { name: "💧 冷卻水", title: "3. 冷卻水（專用冷卻液／副水箱）", body: "• 冷車時目視檢查<b>副水箱液面</b>是否在上下限之間，不足須補充專用冷卻液。<br/>• 🔥 <strong>致命警告：引擎水溫高或剛熄火時，絕對不可轉開壓力式水箱蓋</strong>，高壓滾燙蒸氣會瞬間噴出燙傷！" },
+    { name: "🔋 電瓶＆樁頭", title: "4. 電瓶水高度＆樁頭清潔", body: "• 檢查電瓶樁頭是否鬆動或生鏽粉塵，可用濕布擦拭避免漏電。<br/>• 傳統加水電瓶須補充<strong>蒸餾水</strong>（不可加自來水）；一般電瓶壽命約 <b>2–3 年</b>，建議每半年檢測一次。" },
+    { name: "🌧️ 雨刷水＆尿素", title: "5. 雨刷水、柴油尿素＆全車燈光", body: "• 定期補滿雨刷水；柴油車須留意<strong>尿素溶液（AdBlue）</strong>警示燈，見底可能導致車輛無法再發動。<br/>• 發動前後順手巡視：頭燈、煞車燈、方向燈、車牌清潔與車底有無漏油漏水。" },
+    { name: "📅 定期保養週期", title: "6. 定期保養怎麼算？里程 vs. 時間", body: "• <b>里程計算</b>：新車 1,000 公里後，原則每 <strong>1 萬公里</strong>定期保養（依原廠車主手冊為準）。<br/>• <b>時間計算</b>：就算很少開，也建議每 <strong>半年</strong>回廠檢查一次（油品會隨時間氧化劣化）。<br/>• 良好駕駛習慣（不急煞、不猛催）本身就是最好的保養！" }
+  ];
+  let visitedHs = new Set([0]);
+  function selectHotspot(idx) {
+    visitedHs.add(idx);
+    document.getElementById('hsProgress').textContent = `巡檢進度：${visitedHs.size} / ${HOTSPOTS.length}` + (visitedHs.size === HOTSPOTS.length ? ' ✅ 全數完成！' : '');
+    document.getElementById('hsPills').innerHTML = HOTSPOTS.map((h, i) =>
+      `<button class="ck-pill ${i===idx?'active':''} ${visitedHs.has(i)?'done':''}" onclick="selectHotspot(${i})">${visitedHs.has(i)?'✓ ':''}${h.name}</button>`
+    ).join('');
+    const h = HOTSPOTS[idx];
+    document.getElementById('hsCard').innerHTML = `<h3>${h.title}</h3><div class="sim-detail">${h.body}</div>`;
+  }
+  selectHotspot(0);
+
+  // ===== STEP 2：儀表板亮燈急診室 =====
+  const LAMPS = [
+    { icon: "🛢️", name: "機油壓力燈", sev: "red", badge: "🔴 紅燈：立刻停車熄火！", desc: "引擎發動中應熄滅；行駛中亮起代表<strong>機油壓力不足或嚴重漏油</strong>。繼續硬開幾分鐘引擎就會高溫咬死（縮缸）報銷！請立刻安全靠邊熄火並叫拖吊。" },
+    { icon: "🌡️", name: "水溫過高燈", sev: "red", badge: "🔴 紅燈：立刻停車降溫！", desc: "正常水溫應在指針 2/5～3/5 處。亮紅燈代表<strong>引擎過熱</strong>！請立刻安全靠邊熄火，等完全冷卻後檢查副水箱水量，<strong>切勿趁熱打開水箱蓋</strong>！" },
+    { icon: "🔋", name: "電瓶充電燈", sev: "red", badge: "🔴 紅燈：發電系統異常！", desc: "引擎發動後若還亮著，代表<strong>發電機故障、皮帶斷裂或線路異常</strong>，目前全車只靠電瓶殘電撐著，隨時可能半路熄火！請關閉冷氣音響並儘速靠邊停靠檢修。" },
+    { icon: "⚙️", name: "引擎故障燈", sev: "amber", badge: "🟡 黃燈：儘速進廠檢修", desc: "警告引擎內部感知器、點火或排氣系統異常。若車子未劇烈抖動或熄火，可<strong>減速安全開往維修廠</strong>插電腦檢修；若燈號<strong>閃爍</strong>則代表嚴重失火，應立即停車！" },
+    { icon: "🛞", name: "胎壓偵測 TPMS", sev: "amber", badge: "🟡 黃燈：停車查輪胎！", desc: "偵測到輪胎<strong>氣壓不足、刺破慢漏氣或胎溫過高</strong>！請儘速靠邊目視四輪是否扁氣或中釘，切勿硬上高速公路以免高速爆胎。" },
+    { icon: "⛽", name: "燃油不足燈", sev: "amber", badge: "🟡 黃燈：儘快熄火加油", desc: "油箱接近見底（E）！長期等到亮燈才加油容易讓油箱內汽油泵浦散熱不良而提早損壞；<strong>加油時務必將引擎熄火</strong>。" }
+  ];
+  let activeLamp = 0;
+  function selectLamp(idx) {
+    activeLamp = idx;
+    document.getElementById('dashGrid').innerHTML = LAMPS.map((l, i) => `
+      <div class="dash-lamp sev-${l.sev} ${i===idx?'active':''}" onclick="selectLamp(${i})">
+        <div class="lamp-icon">${l.icon}</div>
+        <div class="lamp-name">${l.name}</div>
+        <div class="lamp-sev">${l.sev==='red'?'紅燈警戒':'黃燈提醒'}</div>
+      </div>`).join('');
+    const cur = LAMPS[idx];
+    document.getElementById('dashDetail').innerHTML = `
+      <span class="triage-badge ${cur.sev==='red'?'triage-red':'triage-amber'}">${cur.badge}</span>
+      <h3>${cur.icon} ${cur.name}</h3>
+      <div class="sim-detail">${cur.desc}</div>`;
+  }
+  selectLamp(0);
+
+  // ===== STEP 3：DOT 解碼器＋胎壓滑桿 =====
+  function decodeDOT() {
+    const val = document.getElementById('dotInput').value.replace(/\D/g, '');
+    const out = document.getElementById('dotResult');
+    if (val.length < 4) { out.innerHTML = '請輸入完整的 <b>4 位數字</b>（例如 0424、4212）'; return; }
+    const wk = parseInt(val.slice(0, 2), 10);
+    const yr = 2000 + parseInt(val.slice(2, 4), 10);
+    if (wk < 1 || wk > 53) { out.innerHTML = '⚠️ 前兩碼代表週數，應介於 <b>01～53</b> 之間！'; return; }
+    const age = 2026 - yr;
+    let verdict = age >= 5
+      ? `<span class="hl-red">🚨 胎齡已約 ${age} 年！橡膠可能硬化龜裂，強烈建議檢查更換！</span>`
+      : age >= 0
+      ? `<span style="color:#86efac; font-weight:900;">✅ 胎齡約 ${age} 年（尚在建議安全年限內，仍須檢查胎紋與胎壓）</span>`
+      : `<span style="color:#fde047;">📅 未來年份測試碼（西元 ${yr} 年）</span>`;
+    out.innerHTML = `🔍 解碼結果：<b>西元 ${yr} 年 第 ${wk} 週</b> 出廠<br/>${verdict}`;
+  }
+  function setDOT(code) { document.getElementById('dotInput').value = code; decodeDOT(); }
+  function randomDOT() {
+    const samples = ['4212', '1819', '3521', '0424', '2625', '0917'];
+    setDOT(samples[Math.floor(Math.random() * samples.length)]);
+  }
+  decodeDOT();
+
+  function updatePSI(v) {
+    v = Number(v);
+    const vis = document.getElementById('psiVisual');
+    const txt = document.getElementById('psiText');
+    if (v < 30) {
+      vis.innerHTML = `<div style="font-size:2rem; font-weight:900; color:#ef4444;">${v} PSI（胎壓嚴重不足！）</div><div style="color:#fca5a5; font-weight:800; margin-top:4px;">輪胎兩側過度壓扁發熱 → 高速極易爆胎！</div>`;
+      txt.innerHTML = `🚨 <strong>75% 的爆胎來自胎壓異常！</strong>胎壓不足會造成胎壁過度折曲產生高熱、<strong>兩側胎肩異常磨耗</strong>且耗油，上國道隨時可能爆胎！`;
+    } else if (v <= 38) {
+      vis.innerHTML = `<div style="font-size:2rem; font-weight:900; color:#22c55e;">${v} PSI（標準安全胎壓 ✅）</div><div style="color:#86efac; font-weight:800; margin-top:4px;">胎面均勻貼地，抓地力、煞車距離與油耗最佳！</div>`;
+      txt.innerHTML = `✅ <strong>完美標準胎壓！</strong>冷胎時依駕駛座 B 柱門邊貼紙標準打氣（多數轎車約 <b>32–36 PSI</b>），每個月至少檢查一次。`;
+    } else {
+      vis.innerHTML = `<div style="font-size:2rem; font-weight:900; color:#f59e0b;">${v} PSI（胎壓過高 ⚠️）</div><div style="color:#fde047; font-weight:800; margin-top:4px;">胎面中央鼓起，抓地力下降、顛簸易爆！</div>`;
+      txt.innerHTML = `⚠️ 胎壓打太飽會導致<strong>胎面中央過度磨耗</strong>、輪胎變硬彈跳、雨天煞車距離拉長，壓到尖銳物或坑洞更容易瞬間爆胎！`;
+    }
+  }
+  updatePSI(34);
+
+  // ===== STEP 4-1：跨接救車接線模擬器 =====
+  let jumpStep = 1;
+  function pickJump(step) {
+    const bar = document.getElementById('jumpBar');
+    const msg = document.getElementById('jumpMsg');
+    bar.classList.remove('err', 'ok');
+    if (step === -1) {
+      bar.classList.add('err');
+      msg.textContent = '⚡ 危險警告！最後一條黑線不可直接夾「沒電電瓶負極」，容易產生電弧火花引爆電瓶氫氣！請改夾「車體搭鐵（引擎吊耳）」！';
+      return;
+    }
+    if (step !== jumpStep) {
+      bar.classList.add('err');
+      const hints = { 1: '請先點「救援車正極（＋）」！', 2: '紅線另一端要接「沒電被救車正極（＋）」！', 3: '再拿黑線接「救援車負極（－）」！', 4: '最後黑線要夾「被救車車體搭鐵（引擎吊耳）」！' };
+      msg.textContent = `❌ 順序不對喔！小心短路燒電腦 → ${hints[jumpStep]}`;
+      return;
+    }
+    if (step === 2) document.getElementById('wireRed').style.display = 'block';
+    if (step === 4) document.getElementById('wireBlack').style.display = 'block';
+    jumpStep++;
+    if (jumpStep > 4) {
+      bar.classList.add('ok');
+      msg.textContent = '🎉 跨接成功！救援車拉轉 2,000 rpm 充電發動後，請依反向「4 → 3 → 1 → 2」安全拆線！';
+    } else {
+      msg.textContent = `✅ 第 ${step} 步接對了！請繼續點選第 ${jumpStep} 步接點！`;
+    }
+  }
+  function resetJump() {
+    jumpStep = 1;
+    document.getElementById('wireRed').style.display = 'none';
+    document.getElementById('wireBlack').style.display = 'none';
+    const bar = document.getElementById('jumpBar');
+    bar.classList.remove('err', 'ok');
+    document.getElementById('jumpMsg').textContent = '👆 依正確順序點擊下方 4 個接點完成跨接（目前要接：第 1 步）';
+  }
+
+  // ===== STEP 4-2：換備胎對角鎖螺帽模擬器 =====
+  // 5 顆螺帽位置（星形對角順序：0->2->4->1->3，對應標號 1->3->5->2->4）
+  const LUG_COORDS = [
+    { id: 1, x: 180, y: 86 },
+    { id: 2, x: 250, y: 138 },
+    { id: 3, x: 224, y: 220 },
+    { id: 4, x: 136, y: 220 },
+    { id: 5, x: 110, y: 138 }
+  ];
+  const LUG_SEQ = [1, 3, 5, 2, 4];
+  let lugProgress = [];
+  function renderLugs() {
+    let lines = '';
+    for (let i = 1; i < lugProgress.length; i++) {
+      const a = LUG_COORDS.find(p => p.id === lugProgress[i - 1]);
+      const b = LUG_COORDS.find(p => p.id === lugProgress[i]);
+      lines += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#22c55e" stroke-width="5" stroke-dasharray="6 4"/>`;
+    }
+    document.getElementById('lugLines').innerHTML = lines;
+    document.getElementById('lugNodes').innerHTML = LUG_COORDS.map(p => {
+      const doneIdx = lugProgress.indexOf(p.id);
+      const isDone = doneIdx >= 0;
+      return `
+        <g style="cursor:pointer;" onclick="pickLug(${p.id})">
+          <circle cx="${p.x}" cy="${p.y}" r="22" fill="${isDone ? '#22c55e' : '#0f172a'}" stroke="${isDone ? '#bbf7d0' : '#f59e0b'}" stroke-width="3.5"/>
+          <text x="${p.x}" y="${p.y + 6}" text-anchor="middle" fill="${isDone ? '#052e16' : '#fde047'}" font-size="16" font-weight="900">${isDone ? '✓' : p.id}</text>
+        </g>`;
+    }).join('');
+  }
+  function pickLug(id) {
+    const bar = document.getElementById('lugBar');
+    const msg = document.getElementById('lugMsg');
+    bar.classList.remove('err', 'ok');
+    if (lugProgress.includes(id)) return;
+    const expected = LUG_SEQ[lugProgress.length];
+    if (id !== expected) {
+      bar.classList.add('err');
+      msg.textContent = `❌ 別順時針相鄰亂鎖！受力不均會害輪圈歪斜鬆脫 → 下一顆應鎖對角的「${expected} 號」螺帽！`;
+      return;
+    }
+    lugProgress.push(id);
+    renderLugs();
+    if (lugProgress.length === 5) {
+      bar.classList.add('ok');
+      msg.textContent = '🎉 星形對角鎖緊完成（1 → 3 → 5 → 2 → 4）！放下車身後再對角複鎖一次，備胎限速 80 km/h！';
+    } else {
+      msg.textContent = `✅ 鎖好 ${id} 號！下一顆對角螺帽請點「${LUG_SEQ[lugProgress.length]} 號」！`;
+    }
+  }
+  function resetLugs() {
+    lugProgress = [];
+    const bar = document.getElementById('lugBar');
+    bar.classList.remove('err', 'ok');
+    document.getElementById('lugMsg').textContent = '🔩 點擊下方輪圈上的 5 顆螺帽，示範「星形對角鎖緊」（請從 1 號開始）';
+    renderLugs();
+  }
+  renderLugs();
+
+  // ===== STEP 5-1：車內除霧中控台 =====
+  let acState = [false, false, false, false];
+  function toggleAC(idx, btn) {
+    acState[idx] = !acState[idx];
+    btn.classList.toggle('on', acState[idx]);
+    const cnt = acState.filter(Boolean).length;
+    const fog = document.getElementById('fogLayer');
+    fog.style.opacity = Math.max(0, 1 - cnt * 0.25);
+    const st = document.getElementById('fogStatus');
+    if (cnt === 4) st.innerHTML = '🎉 除霧完成（4 / 4）！視線 100% 清晰！';
+    else st.textContent = `目前除霧進度：${cnt} / 4（霧氣逐漸消散中…）`;
+  }
+  function resetFog() {
+    acState = [false, false, false, false];
+    document.querySelectorAll('#acBtns .ac-btn').forEach(b => b.classList.remove('on'));
+    document.getElementById('fogLayer').style.opacity = 1;
+    document.getElementById('fogStatus').textContent = '目前除霧進度：0 / 4（霧氣濃重）';
+  }
+
+  // ===== STEP 5-2：5 題壓軸快問快答 =====
+  const QUIZ = [
+    {
+      q: "1. 輪胎側面烙印的出廠週期最後 4 碼為「0424」，代表這條輪胎是什麼時候製造的？",
+      opts: ["A. 西元 2004 年第 24 週", "B. 西元 2024 年第 4 週", "C. 西元 2024 年 4 月", "D. 適用胎壓 42.4 PSI"],
+      ans: 1,
+      exp: "✅ 正解 B！前 2 碼是「週數」、後 2 碼是「西元年份」，所以 0424 ＝ <b>西元 2024 年第 4 週</b>出廠！"
+    },
+    {
+      q: "2. 開車途中發現「水溫錶指針飆高、水溫紅燈亮起」，靠邊熄火後應該怎麼處理？",
+      opts: ["A. 立刻戴手套轉開水箱蓋加冷水降溫", "B. 繼續開到最近的修車廠再說", "C. 停靠安全處熄火等待冷卻，切勿趁熱打開水箱蓋", "D. 把冷氣開到最強吹引擎"],
+      ans: 2,
+      exp: "✅ 正解 C！引擎過熱時水箱處於高溫高壓，<b>趁熱開水箱蓋會瞬間噴出滾燙蒸氣造成嚴重燙傷</b>！"
+    },
+    {
+      q: "3. 高速行駛中輪胎突然「砰」一聲爆胎，下列哪個動作最正確？",
+      opts: ["A. 立刻用力踩死煞車並急轉方向盤靠邊", "B. 雙手緊握方向盤、鬆開油門、開雙黃燈順順滑行靠邊", "C. 拉起手煞車強制鎖死後輪", "D. 加速衝下交流道比較快"],
+      ans: 1,
+      exp: "✅ 正解 B！爆胎急煞或急轉最容易失控翻車，務必<b>雙手握緊方向盤＋放開油門滑行靠邊</b>！"
+    },
+    {
+      q: "4. 跨接救車時，最後一條「黑色負極跨接線」的另一端應該夾在沒電被救車的哪裡最安全？",
+      opts: ["A. 直接夾在沒電電瓶的負極樁頭上", "B. 夾在沒電被救車的車體金屬搭鐵（如引擎吊耳）", "C. 夾在塑膠保險桿上", "D. 隨便夾哪裡都一樣"],
+      ans: 1,
+      exp: "✅ 正解 B！依序「1.救正 → 2.被正 → 3.救負 → 4.<b>被救車車體搭鐵</b>」，可避免電弧火花靠近電瓶引爆氫氣；拆線則採反向 4→3→1→2！"
+    },
+    {
+      q: "5. 自己換上小尺寸緊急備胎後，行駛最高時速切勿超過多少公里？",
+      opts: ["A. 110 公里/小時", "B. 100 公里/小時", "C. 80 公里/小時", "D. 沒有限制，照常開國道"],
+      ans: 2,
+      exp: "✅ 正解 C！緊急備胎尺寸較小、抓地力不如正胎，<b>時速切勿超過 80 公里/小時</b>，且應立即至維修廠修補更換正胎！"
+    }
+  ];
+  let qIdx = 0, qScore = 0, qAnswered = false;
+  function renderQuiz() {
+    const item = QUIZ[qIdx];
+    qAnswered = false;
+    document.getElementById('quizProgress').textContent = `第 ${qIdx + 1} / ${QUIZ.length} 題`;
+    document.getElementById('quizScore').textContent = `目前答對：${qScore} 題`;
+    document.getElementById('quizQ').textContent = item.q;
+    document.getElementById('quizExp').classList.remove('show');
+    document.getElementById('nextQBtn').style.display = 'none';
+    document.getElementById('quizOpts').innerHTML = item.opts.map((o, i) =>
+      `<button class="opt-btn" onclick="answerQ(${i}, this)">${o}</button>`
+    ).join('');
+  }
+  function answerQ(idx, btn) {
+    if (qAnswered) return;
+    qAnswered = true;
+    const item = QUIZ[qIdx];
+    const btns = document.querySelectorAll('#quizOpts .opt-btn');
+    btns.forEach(b => b.disabled = true);
+    if (idx === item.ans) { btn.classList.add('correct'); qScore++; }
+    else { btn.classList.add('wrong'); btns[item.ans].classList.add('correct'); }
+    document.getElementById('quizScore').textContent = `目前答對：${qScore} 題`;
+    const exp = document.getElementById('quizExp');
+    exp.innerHTML = item.exp; exp.classList.add('show');
+    const nextBtn = document.getElementById('nextQBtn');
+    nextBtn.style.display = 'inline-block';
+    nextBtn.textContent = qIdx === QUIZ.length - 1 ? '🏆 查看總成績' : '下一題 →';
+  }
+  function nextQuestion() {
+    if (qIdx < QUIZ.length - 1) { qIdx++; renderQuiz(); }
+    else {
+      document.getElementById('quizQ').innerHTML = `🎉 測驗完成！全班共答對 <span style="color:#86efac;">${qScore} / ${QUIZ.length}</span> 題！`;
+      document.getElementById('quizOpts').innerHTML = '';
+      const exp = document.getElementById('quizExp');
+      exp.innerHTML = '🔧 <b>保養不是只換機油！</b>記得把 A4《行車前檢查＆拋錨自救口袋卡》放進車上，定期巡檢五油三水與胎壓，祝大家一路平安順暢！';
+      exp.classList.add('show');
+      document.getElementById('nextQBtn').style.display = 'none';
+    }
+  }
+  function restartQuiz() { qIdx = 0; qScore = 0; renderQuiz(); }
+  renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>行車前檢查＆拋錨自救口袋卡｜A4 單頁列印版</title>
+<style>
+  @page { size: A4 portrait; margin: 8mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .toolbar {
+    width: 210mm;
+    max-width: 100%;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .toolbar span { font-size: 0.9rem; color: #cbd5e1; }
+  .print-btn {
+    background: #0284c7;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: #0369a1; }
+
+  .sheet {
+    width: 210mm;
+    min-height: 280mm;
+    background: #fff;
+    padding: 8mm 9.5mm;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .top-banner {
+    background: #0f172a;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #10b981;
+  }
+  .top-banner h1 { font-size: 16pt; font-weight: 900; }
+  .top-banner p { font-size: 8.4pt; color: #cbd5e1; margin-top: 2px; }
+  .top-tag {
+    background: #f59e0b;
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 8.6pt;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .sec-box {
+    border: 1.4px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6.5px 9.5px;
+  }
+  .sec-box.danger { border-color: #f87171; background: #fffafa; }
+  .sec-title {
+    font-size: 10.2pt;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.2px solid #e2e8f0;
+    padding-bottom: 3px;
+  }
+  .sec-hint { font-size: 7.8pt; color: #475569; font-weight: 700; }
+  .red { color: #dc2626; font-weight: 900; }
+  .blue { color: #1d4ed8; font-weight: 800; }
+  .green { color: #15803d; font-weight: 900; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 8.1pt;
+    line-height: 1.38;
+    color: #1e293b;
+  }
+  .bullet-list li::before { content: "▪ "; color: #0284c7; font-weight: 900; }
+  .danger .bullet-list li::before { color: #dc2626; }
+
+  .mini-table { width: 100%; border-collapse: collapse; font-size: 8pt; }
+  .mini-table th, .mini-table td { border: 1px solid #cbd5e1; padding: 3.5px 6px; text-align: left; }
+  .mini-table th { background: #f1f5f9; font-weight: 900; }
+
+  .jump-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .jump-step {
+    background: #f8fafc;
+    border: 1.2px solid #94a3b8;
+    border-radius: 6px;
+    padding: 4.5px 6px;
+    text-align: center;
+    font-size: 7.8pt;
+    line-height: 1.3;
+  }
+  .jump-step b { display: block; font-size: 8.6pt; margin-bottom: 1px; }
+  .jump-step.red-wire { border-color: #f87171; background: #fef2f2; }
+  .jump-step.blk-wire { border-color: #475569; background: #f1f5f9; }
+
+  .sub-strip {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 4.5px 8px;
+    font-size: 8pt;
+    line-height: 1.4;
+  }
+
+  .footer-note {
+    margin-top: auto;
+    border-top: 1.2px dashed #94a3b8;
+    padding-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.4pt;
+    color: #475569;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .sheet { width: 100%; min-height: auto; padding: 0; box-shadow: none; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>📄 本卡專為 <strong>A4 單頁列印</strong> 設計，建議對折放進汽車手套箱隨車備查！</span>
+  <button class="print-btn" onclick="window.print()">🖨️ 列印 / 另存 PDF</button>
+</div>
+
+<div class="sheet">
+  <div class="top-banner">
+    <div>
+      <h1>🔧 行車前檢查＆拋錨自救口袋卡（UNIT 04）</h1>
+      <p>道路交通安全講習《車輛簡易保養與故障自救》隨車速查講義｜保養絕對不是只有換機油！</p>
+    </div>
+    <div class="top-tag">放手套箱<br>拋錨自救不慌張</div>
+  </div>
+
+  <!-- 一、五油三水＋定期保養 -->
+  <div class="two-col">
+    <div class="sec-box">
+      <div class="sec-title">
+        <span>一、引擎室「五油三水」巡檢口訣</span>
+        <span class="sec-hint">發動前後目視確認</span>
+      </div>
+      <ul class="bullet-list">
+        <li><b>引擎機油：</b>抽機油尺確認在上限（F）～下限（L）間；機油紅燈亮＝<span class="red">立即停車熄火</span>。</li>
+        <li><b>煞車油：</b>正常清澈金黃；<span class="red">含水過高會產生氣阻導致煞車失靈</span>，須定期回廠檢換。</li>
+        <li><b>冷卻水：</b>看副水箱液面（加專用冷卻液）；<span class="red">引擎過熱嚴禁打開壓力式水箱蓋</span>，防高壓蒸氣燙傷！</li>
+        <li><b>電瓶＆雨刷水：</b>電瓶壽命約 2–3 年（每半年檢測、濕布清樁頭）；傳統電瓶補蒸餾水；柴油車留意尿素警示燈。</li>
+        <li><b>定期保養週期：</b>新車 1,000km 後，原則每 <span class="blue">1 萬公里</span>或每 <span class="blue">半年</span>（以先到及車主手冊為準）。</li>
+      </ul>
+    </div>
+
+    <div class="sec-box danger">
+      <div class="sec-title">
+        <span>二、儀表板亮燈急診室（紅停黃查）</span>
+        <span class="sec-hint">聞焦味／白煙立刻靠邊</span>
+      </div>
+      <table class="mini-table">
+        <thead>
+          <tr><th>警示燈</th><th>等級</th><th>正確處置</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>機油壓力燈</b></td><td><span class="red">🔴 立即停</span></td><td>油壓不足，硬開幾分鐘即縮缸報銷！</td></tr>
+          <tr><td><b>水溫過高燈</b></td><td><span class="red">🔴 立即停</span></td><td>熄火降溫查副水箱，<b>勿趁熱開水箱蓋</b>。</td></tr>
+          <tr><td><b>電瓶充電燈</b></td><td><span class="red">🔴 立即停</span></td><td>發電機異常，關冷氣音響速靠邊檢修。</td></tr>
+          <tr><td><b>引擎故障燈</b></td><td><span class="blue">🟡 儘速查</span></td><td>未抖動可慢開進廠；<b>閃爍則立即停</b>！</td></tr>
+          <tr><td><b>胎壓 TPMS</b></td><td><span class="blue">🟡 靠邊查</span></td><td>檢查是否扁氣中釘，勿硬上國道。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 三、輪胎解碼與爆胎自保 -->
+  <div class="sec-box">
+    <div class="sec-title">
+      <span>三、75% 爆胎因胎壓異常！輪胎密碼＆換備胎鐵律</span>
+      <span class="sec-hint">胎紋不得低於 TWI 1.6mm</span>
+    </div>
+    <div class="two-col">
+      <ul class="bullet-list">
+        <li><b>出廠年份 4 碼解碼：</b>前 2 碼＝第幾週、後 2 碼＝西元年（例：<span class="blue">0424</span>＝2024 年第 4 週）。橡膠約 <span class="red">5 年以上</span>易老化龜裂，建議檢查更換。</li>
+        <li><b>爆胎當下保命 4 要：</b><span class="red">勿急踩煞車、勿急轉彎</span>！雙手握緊方向盤、鬆油門、打雙黃燈順順滑行靠邊，入 P 檔拉手煞車熄火，放三角警告牌，<b>全車人員一律下車</b>。</li>
+      </ul>
+      <ul class="bullet-list">
+        <li><b>換備胎 4 步驟：</b>① 車子平放地面時先<span class="red">微鬆螺帽一圈（不可拆下）</span> ② 千斤頂頂高再拆胎 ③ <b>拆下舊胎平墊車底旁防滑落保命</b> ④ 裝上備胎（錐度朝內）以<span class="green">星形對角（1→3→5→2→4）</span>鎖緊。</li>
+        <li><b>備胎限速紅線：</b>小尺寸緊急備胎時速<span class="red">切勿超過 80 公里/小時</span>，立刻開去補胎換胎！</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 四、跨接救車順序 -->
+  <div class="sec-box danger">
+    <div class="sec-title">
+      <span>四、電瓶沒電跨接救車 SOP（接錯恐短路燒行車電腦！）</span>
+      <span class="sec-hint">拆線反向：4 → 3 → 1 → 2</span>
+    </div>
+    <div class="jump-bar">
+      <div class="jump-step red-wire"><b>① 紅線夾救援車＋</b>救援車維持發動中</div>
+      <div class="jump-step red-wire"><b>② 紅線夾被救車＋</b>接沒電電瓶正極</div>
+      <div class="jump-step blk-wire"><b>③ 黑線夾救援車－</b>接救援車電瓶負極</div>
+      <div class="jump-step blk-wire"><b>④ 黑線夾車體搭鐵</b><span class="red">夾引擎吊耳，勿夾負極</span></div>
+    </div>
+    <div class="sub-strip">
+      <b>⚡ 充電與拆線：</b>接好後救援車輕踩油門至約 <b>2,000 rpm</b> 補電後發動被救車；成功後依反向 <span class="red">4（搭鐵）→ 3（救負）→ 1（救正）→ 2（被正）</span>拆除！｜<b>日常養電瓶：</b>每趟開 20–30 分鐘較能充分充電；路邊停等打 N 檔拉手煞車，別一直踩煞車燈耗電。
+    </div>
+  </div>
+
+  <!-- 五、生活救急小神招 -->
+  <div class="sec-box">
+    <div class="sec-title">
+      <span>五、行車救急 3 小招（車內除霧・雨刷噴孔・加油安全）</span>
+      <span class="sec-hint">日常最常碰到的 3 個小麻煩</span>
+    </div>
+    <ul class="bullet-list">
+      <li><b>❄️ 前擋風玻璃起霧一鍵散霧：</b>① 開啟冷氣並按下 <span class="blue">A/C</span> ② 內循環切換成 <span class="blue">外循環</span> ③ 按下 <span class="blue">前擋除霧鍵</span> ④ 微開對角車窗加速空氣對流。</li>
+      <li><b>🌧️ 雨刷噴水孔阻塞：</b>按噴水有馬達聲卻不噴 → 用<span class="green">大頭針疏通噴孔</span>並微調噴水角度；完全沒馬達聲則可能馬達故障須進廠。</li>
+      <li><b>⛽ 加油安全＆異常氣味：</b>加油務必先熄火；行車中若出現底盤異音、焦味或車廂白煙，應立即安全靠邊停檢。</li>
+    </ul>
+  </div>
+
+  <div class="footer-note">
+    <span>📌 資料整理自道安講習《車輛簡易保養概念與操作》實務課程</span>
+    <span>線上互動模擬教材：https://ntccar01.github.io/vehicle-maintenance-2026/</span>
+  </div>
+</div>
+
+</body>
+</html>
