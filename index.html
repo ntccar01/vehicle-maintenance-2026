@@ -720,12 +720,24 @@
     </div>
 
     <div class="sub-tabs">
-      <button class="sub-btn active" onclick="selectSub('s1', 0, this)">🔧 互動巡檢：引擎室五油三水＆外觀圖解（5 張）</button>
-      <button class="sub-btn" onclick="selectSub('s1', 1, this)">📚 保養觀念、三大分類與手冊圖解（5 張）</button>
+      <button class="sub-btn active" onclick="selectSub('s1', 0, this)">📚 保養觀念、三大分類與手冊圖解（5 張）</button>
+      <button class="sub-btn" onclick="selectSub('s1', 1, this)">🔧 互動巡檢：引擎室五油三水＆外觀圖解（5 張）</button>
     </div>
 
-    <!-- s1-0：互動引擎室熱點巡檢台 -->
+    <!-- s1-0：保養觀念與手冊 5 張圖解 -->
     <div class="sub-panel active" id="s1-0">
+      <div class="page-switch-bar">
+        <span style="font-size:0.96rem; color:#fde047; font-weight:800;">👆 點擊任一張圖解即可全螢幕放大（支援雷射筆 L）</span>
+        <div style="display:flex; gap:8px;">
+          <button class="ghost-btn" id="s1GalBtn0" onclick="renderS1Gal(0)">第 1 頁：目的・觀念・分類（3張）</button>
+          <button class="ghost-btn" id="s1GalBtn1" onclick="renderS1Gal(1)">第 2 頁：保養手冊・修理維護（2張）</button>
+        </div>
+      </div>
+      <div class="gallery-grid cols-3" id="s1Gallery"></div>
+    </div>
+
+    <!-- s1-1：互動引擎室熱點巡檢台 -->
+    <div class="sub-panel" id="s1-1">
       <div class="stage-2col">
         <div class="canvas-box">
           <svg viewBox="0 0 560 360" aria-label="引擎室熱點檢修圖">
@@ -775,18 +787,6 @@
           <div class="panel-card" id="hsCard"></div>
         </div>
       </div>
-    </div>
-
-    <!-- s1-1：保養觀念與手冊 5 張圖解 -->
-    <div class="sub-panel" id="s1-1">
-      <div class="page-switch-bar">
-        <span style="font-size:0.96rem; color:#fde047; font-weight:800;">👆 點擊任一張圖解即可全螢幕放大（支援雷射筆 L）</span>
-        <div style="display:flex; gap:8px;">
-          <button class="ghost-btn" id="s1GalBtn0" onclick="renderS1Gal(0)">第 1 頁：目的・觀念・分類（3張）</button>
-          <button class="ghost-btn" id="s1GalBtn1" onclick="renderS1Gal(1)">第 2 頁：保養手冊・修理維護（2張）</button>
-        </div>
-      </div>
-      <div class="gallery-grid cols-3" id="s1Gallery"></div>
     </div>
   </section>
 
