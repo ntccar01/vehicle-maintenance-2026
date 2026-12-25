@@ -564,18 +564,43 @@
     color: #334155;
     pointer-events: none;
   }
-  .ac-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ac-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .ac-btn {
     background: var(--bg-card-soft);
     border: 2px solid var(--border);
     color: #e2e8f0;
-    padding: 13px 12px;
-    border-radius: 12px;
-    font-size: clamp(1rem, 1.7vh, 1.18rem);
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: clamp(0.95rem, 1.6vh, 1.12rem);
     font-weight: 900;
     cursor: pointer;
     transition: all 0.2s;
   }
+  .s5-stage { grid-template-columns: 0.94fr 1.06fr; }
+  .side-diagram-card {
+    position: relative;
+    background: #0b1220;
+    border: 2px solid rgba(56, 189, 248, 0.4);
+    border-radius: 16px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+    overflow: hidden;
+    flex: 1;
+    min-height: 0;
+  }
+  .side-diagram-card:hover { border-color: var(--amber); box-shadow: 0 10px 24px rgba(245, 158, 11, 0.2); }
+  .side-diagram-card img {
+    width: 100%;
+    height: 100%;
+    max-height: clamp(230px, 46vh, 420px);
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+  }
+  .s5-stage .side-diagram-card img { max-height: clamp(190px, 34vh, 300px); }
   .ac-btn.on {
     background: linear-gradient(135deg, #0284c7, #16a34a);
     border-color: #86efac;
@@ -1018,13 +1043,9 @@
         </div>
 
         <div class="detail-box">
-          <div class="panel-card">
-            <h3>🔋 接電救車保命口訣（防燒電腦！）</h3>
-            <ul class="info-list">
-              <li><b>接線順序（1→2→3→4）</b>：① 紅線夾<span class="hl">救援車＋</span> → ② 紅線夾<span class="hl">被救車＋</span> → ③ 黑線夾<span class="hl">救援車－</span> → ④ 黑線夾<span class="hl-red">被救車車體金屬搭鐵</span>（如引擎吊耳，勿直接夾沒電負極防電弧火花！）。</li>
-              <li><b>充電與拆線</b>：救援車輕踩油門至約 <b>2,000 rpm</b> 補電後發動被救車；成功後依反向 <span class="hl-red">4 → 3 → 1 → 2</span> 拆除！</li>
-              <li><b>電瓶壽命約 2–3 年</b>：避免短途開開停停，每趟開 20–30 分鐘才夠充電；路邊停等打 N 檔拉手煞車，別一直踩煞車燈耗電。</li>
-            </ul>
+          <div class="side-diagram-card" onclick="openLightbox('assets/m4_jump_steps.webp', '⚡ 接電救車｜安全跨接啟動四步驟')" title="點擊全螢幕放大">
+            <span class="g-zoom-tag">🔍 點圖放大</span>
+            <img src="assets/m4_jump_steps.webp" alt="接電救車安全跨接啟動四步驟" loading="eager" />
           </div>
         </div>
       </div>
@@ -1048,14 +1069,9 @@
         </div>
 
         <div class="detail-box">
-          <div class="panel-card">
-            <h3>🛞 爆胎當下＆換備胎 4 大鐵律</h3>
-            <ul class="info-list">
-              <li><b>爆胎當下絕不急煞！</b>：<span class="hl-red">緊握方向盤、鬆開油門</span>、開雙黃燈順順滑行靠邊，入 P 檔拉手煞車熄火，放三角警告牌，<b>全車乘客一律下車</b>。</li>
-              <li><b>換胎關鍵順序</b>：車子還平放地面時，先逆時針<span class="hl-red">微鬆螺帽一圈（不可拆下）</span> → 千斤頂頂高再拆下輪胎 → <b>舊胎平墊車底旁防滑落保命</b>！</li>
-              <li><b>對角鎖緊</b>：螺帽錐度朝內，分次以<span class="hl">星形對角鎖緊</span>（切忌用全身重力猛踩扳手）。</li>
-              <li><b>備胎限速紅線</b>：備胎尺寸小一號，時速<span class="hl-red">切勿超過 80 公里/小時</span>，儘速開去補胎換胎！</li>
-            </ul>
+          <div class="side-diagram-card" style="border-color:rgba(245,158,11,0.45);" onclick="openLightbox('assets/m4_lug_wrench.webp', '🛞 爆胎當下＆換備胎四大鐵律')" title="點擊全螢幕放大">
+            <span class="g-zoom-tag">🔍 點圖放大</span>
+            <img src="assets/m4_lug_wrench.webp" alt="爆胎當下與換備胎四大鐵律" loading="eager" />
           </div>
         </div>
       </div>
@@ -1094,9 +1110,9 @@
 
     <!-- s5-0：車內除霧中控台 -->
     <div class="sub-panel active" id="s5-0">
-      <div class="stage-2col">
+      <div class="stage-2col s5-stage">
         <div class="canvas-box" style="gap:10px;">
-          <div class="windshield-box">
+          <div class="windshield-box" style="height:clamp(260px, 48vh, 410px);">
             <!-- 清晰道路背景 -->
             <svg viewBox="0 0 400 220" style="width:100%; height:100%;">
               <polygon points="165,95 235,95 320,220 80,220" fill="#475569"/>
@@ -1112,9 +1128,9 @@
           </div>
         </div>
 
-        <div class="detail-box">
-          <div class="panel-card">
-            <h3>🎛️ 點擊中控台按鈕，立刻消除車內霧氣！</h3>
+        <div class="detail-box" style="gap:10px; justify-content:space-between;">
+          <div class="panel-card" style="padding:11px 14px;">
+            <h3 style="font-size:clamp(1.12rem,1.9vh,1.4rem); margin-bottom:8px;">🎛️ 點擊中控台按鈕，立刻消除車內霧氣！</h3>
             <div class="ac-btn-grid" id="acBtns">
               <button class="ac-btn" onclick="toggleAC(0, this)">❄️ 開啟冷氣 A/C</button>
               <button class="ac-btn" onclick="toggleAC(1, this)">🌬️ 切換「外循環」</button>
@@ -1122,11 +1138,9 @@
               <button class="ac-btn" onclick="toggleAC(3, this)">🪟 微開對角車窗</button>
             </div>
           </div>
-          <div class="panel-card" style="padding:12px 16px;">
-            <ul class="info-list">
-              <li><b>🌧️ 雨刷噴水孔堵住</b>：聽得到馬達聲卻不噴水 → 用<span class="hl">大頭針疏通噴孔</span>並調整角度；若無馬達聲則須進廠檢修馬達。</li>
-              <li><b>🔥 水箱蓋高壓警告</b>：水溫過高時<span class="hl-red">嚴禁立刻轉開水箱蓋</span>，滾燙高壓蒸氣會瞬間噴出造成嚴重燙傷！</li>
-            </ul>
+          <div class="side-diagram-card" onclick="openLightbox('assets/m5_wiper_radiator.webp', '🌧️ 雨刷噴水異常 ＆ 🔥 水箱蓋高壓警告')" title="點擊全螢幕放大">
+            <span class="g-zoom-tag">🔍 點圖放大</span>
+            <img src="assets/m5_wiper_radiator.webp" alt="雨刷噴水異常與水箱蓋高溫警告" loading="eager" />
           </div>
         </div>
       </div>
@@ -1505,40 +1519,61 @@
   }
   updatePSI(34);
 
-  // ===== STEP 4-1：跨接救車接線模擬器 =====
-  let jumpStep = 1;
+  // ===== STEP 4-1：跨接救車接線模擬器（支援紅線先夾被救車＋或救援車＋皆可） =====
+  let jumpRedDone = new Set();
+  let jumpStage = 1; // 1: 夾兩端紅線正極 -> 3: 救援車負極 -> 4: 被救車車體搭鐵
   function pickJump(step) {
     const bar = document.getElementById('jumpBar');
     const msg = document.getElementById('jumpMsg');
     bar.classList.remove('err', 'ok');
     if (step === -1) {
       bar.classList.add('err');
-      msg.textContent = '⚡ 危險警告！最後一條黑線不可直接夾「沒電電瓶負極」，容易產生電弧火花引爆電瓶氫氣！請改夾「車體搭鐵（引擎吊耳）」！';
+      msg.textContent = '⚡ 危險警告！最後一條黑線不可直接夾「沒電電瓶負極」，容易產生電弧火花引爆電瓶氫氣！請改夾「車體搭鐵（引擎固定螺栓）」！';
       return;
     }
-    if (step !== jumpStep) {
+    if (jumpStage === 1) {
+      if (step !== 1 && step !== 2) {
+        bar.classList.add('err');
+        msg.textContent = '❌ 請先把「紅色正極線」夾上兩車電瓶正極（＋），再接黑色負極線！';
+        return;
+      }
+      if (jumpRedDone.has(step)) return;
+      jumpRedDone.add(step);
+      if (jumpRedDone.size === 1) {
+        const other = step === 1 ? '沒電被救車正極（＋）' : '救援車正極（＋）';
+        msg.textContent = `✅ 第 1 步紅夾接對了！請把紅線另一端夾上「${other}」！`;
+      } else {
+        document.getElementById('wireRed').style.display = 'block';
+        jumpStage = 3;
+        msg.textContent = '✅ 紅線正極接通！第 3 步請拿黑線夾「救援車負極（－）」！';
+      }
+      return;
+    }
+    if (step !== jumpStage) {
       bar.classList.add('err');
-      const hints = { 1: '請先點「救援車正極（＋）」！', 2: '紅線另一端要接「沒電被救車正極（＋）」！', 3: '再拿黑線接「救援車負極（－）」！', 4: '最後黑線要夾「被救車車體搭鐵（引擎吊耳）」！' };
-      msg.textContent = `❌ 順序不對喔！小心短路燒電腦 → ${hints[jumpStep]}`;
+      msg.textContent = jumpStage === 3
+        ? '❌ 順序不對！第 3 步請先用黑線夾「救援車負極（－）」！'
+        : '❌ 最後第 4 步請把黑線夾在「被救車車體搭鐵（無漆金屬／引擎吊耳）」！';
       return;
     }
-    if (step === 2) document.getElementById('wireRed').style.display = 'block';
-    if (step === 4) document.getElementById('wireBlack').style.display = 'block';
-    jumpStep++;
-    if (jumpStep > 4) {
+    if (step === 3) {
+      jumpStage = 4;
+      msg.textContent = '✅ 第 3 步完成！最後第 4 步請夾「被救車車體搭鐵（引擎吊耳）」！';
+    } else if (step === 4) {
+      document.getElementById('wireBlack').style.display = 'block';
+      jumpStage = 5;
       bar.classList.add('ok');
-      msg.textContent = '🎉 跨接成功！救援車拉轉 2,000 rpm 充電發動後，請依反向「4 → 3 → 1 → 2」安全拆線！';
-    } else {
-      msg.textContent = `✅ 第 ${step} 步接對了！請繼續點選第 ${jumpStep} 步接點！`;
+      msg.textContent = '🎉 跨接啟動完成！發動成功後請依反向順序「4 → 3 → 2 → 1」安全拆線！';
     }
   }
   function resetJump() {
-    jumpStep = 1;
+    jumpRedDone.clear();
+    jumpStage = 1;
     document.getElementById('wireRed').style.display = 'none';
     document.getElementById('wireBlack').style.display = 'none';
     const bar = document.getElementById('jumpBar');
     bar.classList.remove('err', 'ok');
-    document.getElementById('jumpMsg').textContent = '👆 依正確順序點擊下方 4 個接點完成跨接（目前要接：第 1 步）';
+    document.getElementById('jumpMsg').textContent = '👆 依正確順序點擊下方 4 個接點完成跨接（先接紅線兩端正極，再接黑線負極→搭鐵）';
   }
 
   // ===== STEP 4-2：換備胎對角鎖螺帽模擬器（支援任一顆起手，順／逆星形對角皆可！） =====
@@ -1732,7 +1767,8 @@
       'assets/m3_tread.webp', 'assets/m3_dot_age.webp', 'assets/m3_blowout.webp',
       'assets/m3_load_speed.webp', 'assets/m4_smooth.webp', 'assets/m4_rain.webp',
       'assets/dash_photo_oil.webp', 'assets/dash_photo_temp.webp', 'assets/dash_photo_battery.webp',
-      'assets/dash_photo_engine.webp', 'assets/dash_photo_tpms.webp', 'assets/dash_photo_fuel.webp'
+      'assets/dash_photo_engine.webp', 'assets/dash_photo_tpms.webp', 'assets/dash_photo_fuel.webp',
+      'assets/m4_jump_steps.webp', 'assets/m4_lug_wrench.webp', 'assets/m5_wiper_radiator.webp'
     ];
     allImgs.forEach((src) => {
       const im = new Image();
