@@ -439,7 +439,52 @@
   .dash-lamp:hover { transform: translateY(-3px); border-color: var(--accent); }
   .dash-lamp.active.sev-red { border-color: #ef4444; background: rgba(239, 68, 68, 0.18); box-shadow: 0 0 22px rgba(239, 68, 68, 0.45); }
   .dash-lamp.active.sev-amber { border-color: #f59e0b; background: rgba(245, 158, 11, 0.18); box-shadow: 0 0 22px rgba(245, 158, 11, 0.4); }
-  .lamp-icon { font-size: clamp(2rem, 4.2vh, 2.8rem); line-height: 1; }
+  .lamp-icon {
+    width: clamp(46px, 6.2vh, 62px);
+    height: clamp(36px, 4.8vh, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lamp-icon svg { width: 100%; height: 100%; filter: drop-shadow(0 0 8px currentColor); }
+  .dash-photo-box {
+    margin-top: 10px;
+    position: relative;
+    background: #020617;
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    border-radius: 14px;
+    padding: 6px;
+    aspect-ratio: 16 / 9;
+    max-height: clamp(175px, 29vh, 265px);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .dash-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+  }
+  .dash-ref-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 4;
+    background: rgba(15, 23, 42, 0.88);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .dash-ref-btn:hover { background: var(--accent); color: #0f172a; }
   .lamp-name { font-size: clamp(0.95rem, 1.55vh, 1.12rem); font-weight: 900; color: #f8fafc; }
   .lamp-sev { font-size: 0.8rem; font-weight: 900; padding: 2px 9px; border-radius: 999px; }
   .sev-red .lamp-sev { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
@@ -1381,29 +1426,42 @@
   }
   renderS3Gal(0);
 
-  // ===== STEP 2：儀表板亮燈急診室 =====
+  // ===== STEP 2：儀表板亮燈急診室（標準 ISO 發光符號 ＋ 實體儀表特寫照） =====
+  const ISO_ICONS = {
+    oil: `<svg viewBox="0 0 64 40" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:#ef4444;"><path d="M12 20 L6 16 L8 12 L15 16"/><path d="M15 16 H36 L44 12 L54 17 L48 20 L40 28 H15 Z"/><path d="M22 11 H31 M26.5 11 V16"/><path d="M55 23 C55 23 58 27.5 58 29.5 A3 3 0 0 1 52 29.5 C52 27.5 55 23 55 23 Z" fill="#ef4444"/></svg>`,
+    temp: `<svg viewBox="0 0 64 44" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:#ef4444;"><line x1="32" y1="6" x2="32" y2="27"/><circle cx="32" cy="29" r="4.5" fill="#ef4444"/><line x1="32" y1="11" x2="40" y2="11"/><line x1="32" y1="16" x2="40" y2="16"/><line x1="32" y1="21" x2="40" y2="21"/><path d="M10 34 Q16 30 22 34 T34 34 T46 34 T54 34"/><path d="M14 40 Q20 36 26 40 T38 40 T50 40"/></svg>`,
+    battery: `<svg viewBox="0 0 64 44" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:#ef4444;"><rect x="10" y="13" width="44" height="26" rx="3"/><rect x="16" y="8" width="8" height="5"/><rect x="40" y="8" width="8" height="5"/><line x1="17" y1="26" x2="25" y2="26"/><line x1="39" y1="26" x2="47" y2="26"/><line x1="43" y1="22" x2="43" y2="30"/></svg>`,
+    engine: `<svg viewBox="0 0 64 44" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:#f59e0b;"><path d="M18 14 H38 L42 18 H49 V15 H54 V31 H49 V28 H44 L40 34 H22 L18 29 H13 V19 H18 Z"/><line x1="23" y1="9" x2="34" y2="9"/><line x1="28.5" y1="9" x2="28.5" y2="14"/><line x1="8" y1="18" x2="8" y2="30"/><line x1="8" y1="24" x2="13" y2="24"/></svg>`,
+    tpms: `<svg viewBox="0 0 64 44" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:#f59e0b;"><path d="M20 8 C12 14 12 28 19 34 H45 C52 28 52 14 44 8"/><line x1="23" y1="34" x2="23" y2="39"/><line x1="32" y1="34" x2="32" y2="39"/><line x1="41" y1="34" x2="41" y2="39"/><line x1="32" y1="12" x2="32" y2="23" stroke-width="4"/><circle cx="32" cy="29" r="2.2" fill="#f59e0b" stroke="none"/></svg>`,
+    fuel: `<svg viewBox="0 0 64 44" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:#f59e0b;"><rect x="16" y="7" width="22" height="32" rx="3"/><rect x="20" y="11" width="14" height="9" rx="1.5"/><line x1="12" y1="39" x2="42" y2="39"/><path d="M38 15 H43 V31 A3 3 0 0 0 49 31 V17 L44 11"/></svg>`
+  };
   const LAMPS = [
-    { icon: "🛢️", name: "機油壓力燈", sev: "red", badge: "🔴 紅燈：立刻停車熄火！", desc: "引擎發動中應熄滅；行駛中亮起代表<strong>機油壓力不足或嚴重漏油</strong>。繼續硬開幾分鐘引擎就會高溫咬死（縮缸）報銷！請立刻安全靠邊熄火並叫拖吊。" },
-    { icon: "🌡️", name: "水溫過高燈", sev: "red", badge: "🔴 紅燈：立刻停車降溫！", desc: "正常水溫應在指針 2/5～3/5 處。亮紅燈代表<strong>引擎過熱</strong>！請立刻安全靠邊熄火，等完全冷卻後檢查副水箱水量，<strong>切勿趁熱打開水箱蓋</strong>！" },
-    { icon: "🔋", name: "電瓶充電燈", sev: "red", badge: "🔴 紅燈：發電系統異常！", desc: "引擎發動後若還亮著，代表<strong>發電機故障、皮帶斷裂或線路異常</strong>，目前全車只靠電瓶殘電撐著，隨時可能半路熄火！請關閉冷氣音響並儘速靠邊停靠檢修。" },
-    { icon: "⚙️", name: "引擎故障燈", sev: "amber", badge: "🟡 黃燈：儘速進廠檢修", desc: "警告引擎內部感知器、點火或排氣系統異常。若車子未劇烈抖動或熄火，可<strong>減速安全開往維修廠</strong>插電腦檢修；若燈號<strong>閃爍</strong>則代表嚴重失火，應立即停車！" },
-    { icon: "🛞", name: "胎壓偵測 TPMS", sev: "amber", badge: "🟡 黃燈：停車查輪胎！", desc: "偵測到輪胎<strong>氣壓不足、刺破慢漏氣或胎溫過高</strong>！請儘速靠邊目視四輪是否扁氣或中釘，切勿硬上高速公路以免高速爆胎。" },
-    { icon: "⛽", name: "燃油不足燈", sev: "amber", badge: "🟡 黃燈：儘快熄火加油", desc: "油箱接近見底（E）！長期等到亮燈才加油容易讓油箱內汽油泵浦散熱不良而提早損壞；<strong>加油時務必將引擎熄火</strong>。" }
+    { key: "oil", name: "機油壓力燈", sev: "red", badge: "🔴 紅燈：立刻停車熄火！", photo: "assets/dash_photo_oil.webp", refImg: "assets/m2_dash1.webp", refLbl: "儀錶與警示燈 (1/2)", desc: "引擎發動中應熄滅；行駛中亮起代表<strong>機油壓力不足或嚴重漏油</strong>。繼續硬開幾分鐘引擎就會高溫縮缸報銷！請立刻安全靠邊熄火並叫拖吊。" },
+    { key: "temp", name: "水溫過高燈", sev: "red", badge: "🔴 紅燈：立刻停車降溫！", photo: "assets/dash_photo_temp.webp", refImg: "assets/m2_dash1.webp", refLbl: "儀錶與警示燈 (1/2)", desc: "正常水溫應在指針 2/5～3/5 處。亮紅燈代表<strong>引擎過熱</strong>！請立刻安全靠邊熄火，等完全冷卻後檢查副水箱，<strong>切勿趁熱打開水箱蓋</strong>！" },
+    { key: "battery", name: "電瓶充電燈", sev: "red", badge: "🔴 紅燈：發電系統異常！", photo: "assets/dash_photo_battery.webp", refImg: "assets/m2_dash2.webp", refLbl: "儀錶與警示燈 (2/2)", desc: "引擎發動後若還亮著，代表<strong>發電機故障、皮帶斷裂或線路異常</strong>，全車只靠殘電撐著隨時熄火！請關閉冷氣音響並儘速靠邊停靠檢修。" },
+    { key: "engine", name: "引擎故障燈", sev: "amber", badge: "🟡 黃燈：儘速進廠檢修", photo: "assets/dash_photo_engine.webp", refImg: "assets/m2_dash1.webp", refLbl: "儀錶與警示燈 (1/2)", desc: "警告引擎感知器、點火或排放系統異常。若未劇烈抖動可<strong>減速開往維修廠</strong>插電腦檢修；若燈號<strong>閃爍</strong>則代表嚴重失火，應立即停車！" },
+    { key: "tpms", name: "胎壓偵測 TPMS", sev: "amber", badge: "🟡 黃燈：停車查輪胎！", photo: "assets/dash_photo_tpms.webp", refImg: "assets/m2_dash2.webp", refLbl: "儀錶與警示燈 (2/2)", desc: "偵測到輪胎<strong>氣壓不足、刺破慢漏氣或胎溫過高</strong>！請儘速靠邊目視四輪是否扁氣或中釘，切勿硬上高速公路以免高速爆胎。" },
+    { key: "fuel", name: "燃油不足燈", sev: "amber", badge: "🟡 黃燈：儘快熄火加油", photo: "assets/dash_photo_fuel.webp", refImg: "assets/m2_dash1.webp", refLbl: "儀錶與警示燈 (1/2)", desc: "油箱接近見底（E）！長期等到亮燈才加油容易讓汽油泵浦散熱不良而提早損壞；<strong>加油時務必將引擎熄火</strong>。" }
   ];
   let activeLamp = 0;
   function selectLamp(idx) {
     activeLamp = idx;
     document.getElementById('dashGrid').innerHTML = LAMPS.map((l, i) => `
       <div class="dash-lamp sev-${l.sev} ${i===idx?'active':''}" onclick="selectLamp(${i})">
-        <div class="lamp-icon">${l.icon}</div>
+        <div class="lamp-icon">${ISO_ICONS[l.key]}</div>
         <div class="lamp-name">${l.name}</div>
         <div class="lamp-sev">${l.sev==='red'?'紅燈警戒':'黃燈提醒'}</div>
       </div>`).join('');
     const cur = LAMPS[idx];
     document.getElementById('dashDetail').innerHTML = `
       <span class="triage-badge ${cur.sev==='red'?'triage-red':'triage-amber'}">${cur.badge}</span>
-      <h3>${cur.icon} ${cur.name}</h3>
-      <div class="sim-detail">${cur.desc}</div>`;
+      <h3 style="display:flex; align-items:center; gap:10px;"><span style="display:inline-flex; width:38px; height:28px;">${ISO_ICONS[cur.key]}</span>${cur.name}</h3>
+      <div class="sim-detail">${cur.desc}</div>
+      <div class="dash-photo-box" onclick="openLightbox('${cur.photo}', '實體儀表板亮燈特寫｜${cur.name}')" title="點擊全螢幕放大實體儀表照">
+        <button type="button" class="dash-ref-btn" onclick="event.stopPropagation(); openLightbox('${cur.refImg}', '原版圖解對照｜${cur.refLbl}')">🖼️ 對照原版圖解</button>
+        <span class="g-zoom-tag">🔍 放大實拍</span>
+        <img src="${cur.photo}" alt="實體儀表板亮燈特寫：${cur.name}" loading="eager" />
+      </div>`;
   }
   selectLamp(0);
 
@@ -1645,7 +1703,9 @@
       'assets/m2_dash1.webp', 'assets/m2_dash2.webp', 'assets/m2_body.webp',
       'assets/m3_wheel.webp', 'assets/m3_tire_look.webp', 'assets/m3_psi.webp',
       'assets/m3_tread.webp', 'assets/m3_dot_age.webp', 'assets/m3_blowout.webp',
-      'assets/m3_load_speed.webp', 'assets/m4_smooth.webp', 'assets/m4_rain.webp'
+      'assets/m3_load_speed.webp', 'assets/m4_smooth.webp', 'assets/m4_rain.webp',
+      'assets/dash_photo_oil.webp', 'assets/dash_photo_temp.webp', 'assets/dash_photo_battery.webp',
+      'assets/dash_photo_engine.webp', 'assets/dash_photo_tpms.webp', 'assets/dash_photo_fuel.webp'
     ];
     allImgs.forEach((src) => {
       const im = new Image();
