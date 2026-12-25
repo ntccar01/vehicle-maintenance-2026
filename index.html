@@ -275,6 +275,122 @@
   .info-list { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
   .info-list li { font-size: clamp(1.04rem, 1.8vh, 1.24rem); color: #e2e8f0; line-height: 1.52; }
 
+  /* 共用圖解卡片格線與全螢幕放大燈箱 */
+  .gallery-grid {
+    display: grid;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+    align-content: center;
+  }
+  .gallery-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .gallery-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 860px) { .gallery-grid.cols-3, .gallery-grid.cols-2, .gallery-grid.cols-4 { grid-template-columns: 1fr; } }
+  .g-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 8px;
+    cursor: zoom-in;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+  .g-card:hover { border-color: var(--amber); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(245, 158, 11, 0.22); }
+  .g-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    background: #0b1220;
+  }
+  .g-card.tall img { max-height: clamp(270px, 52vh, 450px); aspect-ratio: auto; object-fit: contain; }
+  .g-card-lbl {
+    font-size: clamp(0.92rem, 1.5vh, 1.08rem);
+    font-weight: 900;
+    color: #fde047;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .g-zoom-tag {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    background: rgba(15, 23, 42, 0.86);
+    color: #fde047;
+    border: 1px solid rgba(253, 224, 71, 0.45);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 900;
+  }
+  .hs-img-box {
+    margin-top: 8px;
+    position: relative;
+    background: #0b1220;
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    border-radius: 12px;
+    padding: 6px;
+    cursor: zoom-in;
+  }
+  .hs-img-box img {
+    width: 100%;
+    max-height: clamp(160px, 26vh, 235px);
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+  }
+  .page-switch-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+
+  /* 圖片全螢幕放大 Lightbox */
+  .img-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(2, 6, 23, 0.92);
+    backdrop-filter: blur(8px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    cursor: zoom-out;
+  }
+  .img-lightbox.open { display: flex; }
+  .img-lightbox img {
+    max-width: 96vw;
+    max-height: 88vh;
+    object-fit: contain;
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(148, 163, 184, 0.35);
+  }
+  .lb-bar { margin-top: 12px; color: #e2e8f0; font-size: 0.96rem; font-weight: 800; }
+  .lb-close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    background: rgba(239, 68, 68, 0.9);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
   /* ===== STEP 1：引擎室熱點 ===== */
   .hotspot-btn { cursor: pointer; transition: transform 0.18s; }
   .hotspot-btn:hover { filter: brightness(1.25); }
@@ -587,77 +703,88 @@
 </header>
 
 <main>
-  <!-- ==================== STEP 1：引擎室「五油三水」熱點巡檢台 ==================== -->
+  <!-- ==================== STEP 1：保養觀念＆引擎室「五油三水」巡檢台 ==================== -->
   <section class="section active" id="step-0">
     <div class="section-head">
       <div>
         <div class="section-tag">STEP 1｜日常保養核心：保養絕對不是「只換機油」！（建議 6–8 分鐘）</div>
-        <h2 class="section-title">打開引擎蓋一片霧煞煞？點擊發光熱點完成「五油三水」巡檢！</h2>
+        <h2 class="section-title">先建立正確保養觀念，再點開引擎蓋完成「五油三水＆外觀」巡檢！</h2>
       </div>
       <div style="font-size:0.95rem; font-weight:900; color:#86efac;" id="hsProgress">巡檢進度：1 / 6</div>
     </div>
 
-    <div class="stage-2col">
-      <div class="canvas-box">
-        <svg viewBox="0 0 560 360" aria-label="引擎室熱點檢修圖">
-          <!-- 車頭外框與引擎室 -->
-          <rect x="20" y="18" width="520" height="324" rx="28" fill="#111827" stroke="#475569" stroke-width="3"/>
-          <rect x="40" y="38" width="480" height="284" rx="18" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-          <!-- 引擎本體 -->
-          <rect x="195" y="108" width="170" height="145" rx="16" fill="#334155" stroke="#64748b" stroke-width="3"/>
-          <text x="280" y="176" text-anchor="middle" fill="#cbd5e1" font-size="18" font-weight="900">ENGINE 引擎本體</text>
-          <text x="280" y="200" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700">點擊 6 個發光熱點檢查</text>
-          <!-- 水箱排 -->
-          <rect x="120" y="48" width="320" height="28" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-          <text x="280" y="67" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="900">散熱水箱（高溫高壓區）</text>
+    <div class="sub-tabs">
+      <button class="sub-btn active" onclick="selectSub('s1', 0, this)">🔧 互動巡檢：引擎室五油三水＆外觀圖解（5 張）</button>
+      <button class="sub-btn" onclick="selectSub('s1', 1, this)">📚 保養觀念、三大分類與手冊圖解（5 張）</button>
+    </div>
 
-          <!-- 熱點 0：機油尺 -->
-          <g class="hotspot-btn" onclick="selectHotspot(0)">
-            <circle cx="235" cy="128" r="18" fill="none" stroke="#f59e0b" stroke-width="3" class="hs-ring"/>
-            <circle cx="235" cy="128" r="18" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
-            <text x="235" y="133" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="900">機油</text>
-          </g>
-          <!-- 熱點 1：煞車油壺 -->
-          <g class="hotspot-btn" onclick="selectHotspot(1)">
-            <circle cx="430" cy="245" r="18" fill="none" stroke="#ef4444" stroke-width="3" class="hs-ring"/>
-            <circle cx="430" cy="245" r="18" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
-            <text x="430" y="250" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">煞車</text>
-          </g>
-          <!-- 熱點 2：冷卻副水箱 -->
-          <g class="hotspot-btn" onclick="selectHotspot(2)">
-            <circle cx="135" cy="120" r="18" fill="none" stroke="#38bdf8" stroke-width="3" class="hs-ring"/>
-            <circle cx="135" cy="120" r="18" fill="#0284c7" stroke="#fff" stroke-width="2.5"/>
-            <text x="135" y="125" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">冷卻</text>
-          </g>
-          <!-- 熱點 3：電瓶 -->
-          <g class="hotspot-btn" onclick="selectHotspot(3)">
-            <circle cx="440" cy="130" r="18" fill="none" stroke="#a855f7" stroke-width="3" class="hs-ring"/>
-            <rect x="405" y="102" width="70" height="54" rx="10" fill="#4c1d95" stroke="#c084fc" stroke-width="2.5"/>
-            <text x="440" y="126" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">🔋 電瓶</text>
-            <text x="440" y="144" text-anchor="middle" fill="#fde047" font-size="11" font-weight="900">+　　-</text>
-          </g>
-          <!-- 熱點 4：雨刷水 -->
-          <g class="hotspot-btn" onclick="selectHotspot(4)">
-            <circle cx="115" cy="252" r="18" fill="none" stroke="#22c55e" stroke-width="3" class="hs-ring"/>
-            <circle cx="115" cy="252" r="18" fill="#16a34a" stroke="#fff" stroke-width="2.5"/>
-            <text x="115" y="257" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">雨刷</text>
-          </g>
-          <!-- 熱點 5：定期保養＆其他油水 -->
-          <g class="hotspot-btn" onclick="selectHotspot(5)">
-            <rect x="200" y="274" width="160" height="36" rx="10" fill="#0f766e" stroke="#5eead4" stroke-width="2"/>
-            <text x="280" y="297" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">📅 定期保養週期</text>
-          </g>
-        </svg>
-      </div>
+    <!-- s1-0：互動引擎室熱點巡檢台 -->
+    <div class="sub-panel active" id="s1-0">
+      <div class="stage-2col">
+        <div class="canvas-box">
+          <svg viewBox="0 0 560 360" aria-label="引擎室熱點檢修圖">
+            <rect x="20" y="18" width="520" height="324" rx="28" fill="#111827" stroke="#475569" stroke-width="3"/>
+            <rect x="40" y="38" width="480" height="284" rx="18" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+            <rect x="195" y="108" width="170" height="145" rx="16" fill="#334155" stroke="#64748b" stroke-width="3"/>
+            <text x="280" y="176" text-anchor="middle" fill="#cbd5e1" font-size="18" font-weight="900">ENGINE 引擎本體</text>
+            <text x="280" y="200" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700">點擊 6 個發光熱點看圖解</text>
+            <rect x="120" y="48" width="320" height="28" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <text x="280" y="67" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="900">散熱水箱（高溫高壓區）</text>
 
-      <div class="detail-box">
-        <div class="check-pills" id="hsPills"></div>
-        <div class="panel-card" id="hsCard"></div>
+            <g class="hotspot-btn" onclick="selectHotspot(0)">
+              <circle cx="235" cy="128" r="18" fill="none" stroke="#f59e0b" stroke-width="3" class="hs-ring"/>
+              <circle cx="235" cy="128" r="18" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
+              <text x="235" y="133" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="900">機油</text>
+            </g>
+            <g class="hotspot-btn" onclick="selectHotspot(1)">
+              <circle cx="430" cy="245" r="18" fill="none" stroke="#ef4444" stroke-width="3" class="hs-ring"/>
+              <circle cx="430" cy="245" r="18" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
+              <text x="430" y="250" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">煞車</text>
+            </g>
+            <g class="hotspot-btn" onclick="selectHotspot(2)">
+              <circle cx="135" cy="120" r="18" fill="none" stroke="#38bdf8" stroke-width="3" class="hs-ring"/>
+              <circle cx="135" cy="120" r="18" fill="#0284c7" stroke="#fff" stroke-width="2.5"/>
+              <text x="135" y="125" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">水量</text>
+            </g>
+            <g class="hotspot-btn" onclick="selectHotspot(3)">
+              <circle cx="440" cy="130" r="18" fill="none" stroke="#a855f7" stroke-width="3" class="hs-ring"/>
+              <rect x="405" y="102" width="70" height="54" rx="10" fill="#4c1d95" stroke="#c084fc" stroke-width="2.5"/>
+              <text x="440" y="126" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">🔋 電瓶</text>
+              <text x="440" y="144" text-anchor="middle" fill="#fde047" font-size="11" font-weight="900">+　　-</text>
+            </g>
+            <g class="hotspot-btn" onclick="selectHotspot(4)">
+              <circle cx="115" cy="252" r="18" fill="none" stroke="#22c55e" stroke-width="3" class="hs-ring"/>
+              <circle cx="115" cy="252" r="18" fill="#16a34a" stroke="#fff" stroke-width="2.5"/>
+              <text x="115" y="257" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">燈光</text>
+            </g>
+            <g class="hotspot-btn" onclick="selectHotspot(5)">
+              <rect x="195" y="274" width="170" height="36" rx="10" fill="#0f766e" stroke="#5eead4" stroke-width="2"/>
+              <text x="280" y="297" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">🚗 行車前外觀檢查</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-box">
+          <div class="check-pills" id="hsPills"></div>
+          <div class="panel-card" id="hsCard"></div>
+        </div>
       </div>
+    </div>
+
+    <!-- s1-1：保養觀念與手冊 5 張圖解 -->
+    <div class="sub-panel" id="s1-1">
+      <div class="page-switch-bar">
+        <span style="font-size:0.96rem; color:#fde047; font-weight:800;">👆 點擊任一張圖解即可全螢幕放大（支援雷射筆 L）</span>
+        <div style="display:flex; gap:8px;">
+          <button class="ghost-btn" id="s1GalBtn0" onclick="renderS1Gal(0)">第 1 頁：目的・觀念・分類（3張）</button>
+          <button class="ghost-btn" id="s1GalBtn1" onclick="renderS1Gal(1)">第 2 頁：保養手冊・修理維護（2張）</button>
+        </div>
+      </div>
+      <div class="gallery-grid cols-3" id="s1Gallery"></div>
     </div>
   </section>
 
-  <!-- ==================== STEP 2：儀表板「亮燈急診室」 ==================== -->
+  <!-- ==================== STEP 2：儀表板「亮燈急診室」＆車外巡檢 ==================== -->
   <section class="section" id="step-1">
     <div class="section-head">
       <div>
@@ -666,80 +793,123 @@
       </div>
     </div>
 
-    <div class="stage-2col">
-      <div class="canvas-box" style="justify-content:space-between; gap:12px;">
-        <div style="font-size:0.95rem; color:#94a3b8; font-weight:800;">👇 點擊儀表板警示燈，判斷危機等級（紅燈＝立即停車／黃燈＝儘速檢修）</div>
-        <div class="dash-grid" id="dashGrid"></div>
-        <div style="width:100%; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.4); border-radius:10px; padding:8px 12px; font-size:0.94rem; color:#fde68a; font-weight:800;">
-          👃 車外異常也要警覺：聞到<b>焦味／看到白煙</b>（可能是煞車咬死、引擎室漏油或排氣管漏氣），請立即安全靠邊停車檢查！
+    <div class="sub-tabs">
+      <button class="sub-btn active" onclick="selectSub('s2', 0, this)">🚨 互動急診室：6 大儀表警示燈搶答</button>
+      <button class="sub-btn" onclick="selectSub('s2', 1, this)">🖼️ 儀錶警示燈 1/2・2/2 ＆ 車身外部巡檢（3 張大圖）</button>
+    </div>
+
+    <div class="sub-panel active" id="s2-0">
+      <div class="stage-2col">
+        <div class="canvas-box" style="justify-content:space-between; gap:12px;">
+          <div style="font-size:0.95rem; color:#94a3b8; font-weight:800;">👇 點擊儀表板警示燈，判斷危機等級（紅燈＝立即停車／黃燈＝儘速檢修）</div>
+          <div class="dash-grid" id="dashGrid"></div>
+          <div style="width:100%; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.4); border-radius:10px; padding:8px 12px; font-size:0.94rem; color:#fde68a; font-weight:800;">
+            👃 車外異常也要警覺：聞到<b>焦味／看到白煙</b>（煞車咬死、引擎室漏油或排氣管漏氣），請立即安全靠邊停車檢查！
+          </div>
+        </div>
+        <div class="detail-box">
+          <div class="panel-card" id="dashDetail"></div>
         </div>
       </div>
+    </div>
 
-      <div class="detail-box">
-        <div class="panel-card" id="dashDetail"></div>
+    <div class="sub-panel" id="s2-1">
+      <div class="gallery-grid cols-3">
+        <div class="g-card tall" onclick="openLightbox('assets/m2_dash1.webp', '行車中注意事項｜儀錶與警示燈（1/2）')">
+          <span class="g-zoom-tag">🔍 放大</span>
+          <img src="assets/m2_dash1.webp" alt="儀錶與警示燈1/2" loading="eager" />
+          <div class="g-card-lbl">儀錶與警示燈（1/2）：燃油・故障・水溫・機油</div>
+        </div>
+        <div class="g-card tall" onclick="openLightbox('assets/m2_dash2.webp', '行車中注意事項｜儀錶與警示燈（2/2）')">
+          <span class="g-zoom-tag">🔍 放大</span>
+          <img src="assets/m2_dash2.webp" alt="儀錶與警示燈2/2" loading="eager" />
+          <div class="g-card-lbl">儀錶與警示燈（2/2）：充電・轉速・TPMS 胎壓</div>
+        </div>
+        <div class="g-card tall" onclick="openLightbox('assets/m2_body.webp', '行車中注意事項｜車身外部安全巡檢')">
+          <span class="g-zoom-tag">🔍 放大</span>
+          <img src="assets/m2_body.webp" alt="車身外部安全巡檢" loading="eager" />
+          <div class="g-card-lbl">車身外部安全巡檢：照後鏡・異音・焦味白煙</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== STEP 3：輪胎出廠密碼解碼器＋胎壓/胎紋風險滑桿 ==================== -->
+  <!-- ==================== STEP 3：輪胎全攻略（解碼×胎壓×7 大圖解） ==================== -->
   <section class="section" id="step-2">
     <div class="section-head">
       <div>
         <div class="section-tag">STEP 3｜75% 的爆胎來自不正常胎壓！（建議 6–8 分鐘）</div>
-        <h2 class="section-title">輪胎也會過期！現場解碼胎邊 4 碼數字＋拖動看胎壓風險</h2>
+        <h2 class="section-title">輪胎也會過期！現場解碼胎邊 4 碼數字＋完整 7 大輪胎圖解</h2>
       </div>
     </div>
 
-    <div class="stage-2col">
-      <!-- 左：DOT 4碼解碼器 -->
-      <div class="panel-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
-        <div>
-          <h3>🔢 輪胎出廠年份解碼器（胎邊 DOT 後 4 碼）</h3>
-          <p class="sim-detail" style="margin-bottom:10px;">前 2 碼＝<b>第幾週</b>，後 2 碼＝<b>西元年份</b>！請輸入 4 碼數字或按隨機抽考：</p>
-          <div class="dot-row">
-            <input type="text" class="dot-input" id="dotInput" maxlength="4" value="0424" oninput="decodeDOT()" aria-label="輸入輪胎4碼" />
-            <button class="ghost-btn" onclick="setDOT('4212')">例：4212</button>
-            <button class="ghost-btn" onclick="setDOT('0424')">例：0424</button>
-            <button class="cta-btn" style="padding:8px 14px; font-size:0.9rem;" onclick="randomDOT()">🎲 隨機抽考</button>
-          </div>
-          <div id="dotResult" style="background:#0b1220; border:2px solid var(--accent); border-radius:12px; padding:12px 15px; font-size:clamp(1.06rem,1.85vh,1.28rem); line-height:1.55;"></div>
-        </div>
-        <div style="background:rgba(239,68,68,0.14); border-left:4px solid #ef4444; padding:10px 14px; border-radius:0 10px 10px 0; font-size:clamp(0.96rem,1.6vh,1.14rem); line-height:1.5;">
-          ⚠️ <b>胎紋法規紅線</b>：汽車胎紋深度不得低於磨耗指示平台（<b>TWI，1.6mm</b>）！輪胎橡膠約 <b>5 年以上</b>即可能老化龜裂，就算胎紋還在也要檢查。
-        </div>
-      </div>
+    <div class="sub-tabs">
+      <button class="sub-btn active" onclick="selectSub('s3', 0, this)">🎮 互動模擬：DOT 4 碼解碼器 ＋ 胎壓風險滑桿</button>
+      <button class="sub-btn" onclick="selectSub('s3', 1, this)">🖼️ 輪胎檢查與爆胎預防 7 大圖解（點擊放大）</button>
+    </div>
 
-      <!-- 右：胎壓互動風險滑桿 -->
-      <div class="panel-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
-        <div>
-          <h3>🎚️ 互動胎壓風險模擬（拖動滑桿看胎面變化）</h3>
-          <div class="slider-wrap">
-            <input type="range" id="psiSlider" min="18" max="50" value="34" oninput="updatePSI(this.value)" />
-            <div style="display:flex; justify-content:space-between; font-size:0.86rem; color:#94a3b8; font-weight:800; margin-top:4px;">
-              <span>18 PSI（嚴重缺氣）</span>
-              <span style="color:#86efac;">32–36 PSI（標準區間）</span>
-              <span>50 PSI（胎壓過高）</span>
+    <div class="sub-panel active" id="s3-0">
+      <div class="stage-2col">
+        <div class="panel-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div>
+            <h3>🔢 輪胎出廠年份解碼器（胎邊 DOT 後 4 碼）</h3>
+            <p class="sim-detail" style="margin-bottom:10px;">前 2 碼＝<b>第幾週</b>，後 2 碼＝<b>西元年份</b>！請輸入 4 碼數字或按隨機抽考：</p>
+            <div class="dot-row">
+              <input type="text" class="dot-input" id="dotInput" maxlength="4" value="0424" oninput="decodeDOT()" aria-label="輸入輪胎4碼" />
+              <button class="ghost-btn" onclick="setDOT('4212')">例：4212</button>
+              <button class="ghost-btn" onclick="setDOT('0424')">例：0424</button>
+              <button class="cta-btn" style="padding:8px 14px; font-size:0.9rem;" onclick="randomDOT()">🎲 隨機抽考</button>
+            </div>
+            <div id="dotResult" style="background:#0b1220; border:2px solid var(--accent); border-radius:12px; padding:12px 15px; font-size:clamp(1.06rem,1.85vh,1.28rem); line-height:1.55;"></div>
+          </div>
+          <div style="background:rgba(239,68,68,0.14); border-left:4px solid #ef4444; padding:10px 14px; border-radius:0 10px 10px 0; font-size:clamp(0.96rem,1.6vh,1.14rem); line-height:1.5;">
+            ⚠️ <b>胎紋法規紅線</b>：汽車胎紋深度不得低於磨耗指示平台（<b>TWI，1.6mm</b>）！輪胎橡膠約 <b>5 年以上</b>即可能老化龜裂，就算胎紋還在也要檢查。
+          </div>
+        </div>
+
+        <div class="panel-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div>
+            <h3>🎚️ 互動胎壓風險模擬（拖動滑桿看胎面變化）</h3>
+            <div class="slider-wrap">
+              <input type="range" id="psiSlider" min="18" max="50" value="34" oninput="updatePSI(this.value)" />
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; color:#94a3b8; font-weight:800; margin-top:4px;">
+                <span>18 PSI（嚴重缺氣）</span>
+                <span style="color:#86efac;">32–36 PSI（標準區間）</span>
+                <span>50 PSI（胎壓過高）</span>
+              </div>
             </div>
           </div>
+          <div id="psiVisual" style="background:#0b1220; border-radius:14px; padding:12px; text-align:center;"></div>
+          <div id="psiText" class="sim-detail"></div>
         </div>
-        <div id="psiVisual" style="background:#0b1220; border-radius:14px; padding:12px; text-align:center;"></div>
-        <div id="psiText" class="sim-detail"></div>
       </div>
+    </div>
+
+    <div class="sub-panel" id="s3-1">
+      <div class="page-switch-bar">
+        <span style="font-size:0.96rem; color:#fde047; font-weight:800;">👆 輪胎 7 大完整圖解，點擊任一張即可全螢幕放大講解</span>
+        <div style="display:flex; gap:8px;">
+          <button class="ghost-btn" id="s3GalBtn0" onclick="renderS3Gal(0)">第 1 頁：鋼圈・外觀・胎壓・胎紋（4張）</button>
+          <button class="ghost-btn" id="s3GalBtn1" onclick="renderS3Gal(1)">第 2 頁：年份・爆胎風險・荷重速限（3張）</button>
+        </div>
+      </div>
+      <div class="gallery-grid cols-2" id="s3Gallery"></div>
     </div>
   </section>
 
-  <!-- ==================== STEP 4：路上拋錨自救雙模擬（跨接救車＋換備胎） ==================== -->
+  <!-- ==================== STEP 4：護胎豪雨＆路上拋錨自救雙模擬 ==================== -->
   <section class="section" id="step-3">
     <div class="section-head">
       <div>
-        <div class="section-tag">STEP 4｜突發故障實作模擬（建議 8–10 分鐘）</div>
-        <h2 class="section-title">電瓶沒電怎麼救？爆胎換備胎螺帽怎麼鎖？直接上台動手點！</h2>
+        <div class="section-tag">STEP 4｜行車應變＆突發故障實作模擬（建議 8–10 分鐘）</div>
+        <h2 class="section-title">豪雨護胎、跨接救車與換備胎對角鎖螺帽，直接上台動手點！</h2>
       </div>
     </div>
 
     <div class="sub-tabs">
       <button class="sub-btn active" onclick="selectSub('s4', 0, this)">⚡ 模擬一：跨接救車「4 步驟接線模擬器」</button>
       <button class="sub-btn" onclick="selectSub('s4', 1, this)">🛞 模擬二：爆胎處置＆換備胎「對角鎖螺帽模擬器」</button>
+      <button class="sub-btn" onclick="selectSub('s4', 2, this)">🌧️ 駕駛習慣＆豪雨行車指南（2 張大圖）</button>
     </div>
 
     <!-- s4-0：跨接救車接線模擬器 -->
@@ -836,6 +1006,22 @@
               <li><b>備胎限速紅線</b>：備胎尺寸小一號，時速<span class="hl-red">切勿超過 80 公里/小時</span>，儘速開去補胎換胎！</li>
             </ul>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- s4-2：平順護胎＆豪雨行車指南（2 張大圖） -->
+    <div class="sub-panel" id="s4-2">
+      <div class="gallery-grid cols-2">
+        <div class="g-card tall" onclick="openLightbox('assets/m4_smooth.webp', '平順駕駛，安全護胎')">
+          <span class="g-zoom-tag">🔍 點圖放大</span>
+          <img src="assets/m4_smooth.webp" alt="平順駕駛安全護胎" loading="eager" />
+          <div class="g-card-lbl">🛣️ 平順駕駛，安全護胎（良好習慣就是最好的保養）</div>
+        </div>
+        <div class="g-card tall" onclick="openLightbox('assets/m4_rain.webp', '豪雨行車安全指南')">
+          <span class="g-zoom-tag">🔍 點圖放大</span>
+          <img src="assets/m4_rain.webp" alt="豪雨行車安全指南" loading="eager" />
+          <div class="g-card-lbl">🌧️ 豪雨行車安全指南（防打滑水漂與視線維護）</div>
         </div>
       </div>
     </div>
@@ -974,6 +1160,13 @@
   </div>
 </div>
 
+<!-- 圖片全螢幕放大檢視（Lightbox） -->
+<div class="img-lightbox" id="imgLightbox" onclick="closeLightbox()" role="dialog" aria-modal="true">
+  <button type="button" class="lb-close" onclick="closeLightbox()">✕ 關閉 (ESC)</button>
+  <img id="lbImg" src="" alt="" />
+  <div class="lb-bar"><span id="lbCaption"></span>｜<span style="color:#94a3b8; font-weight:700;">點擊任意處或按 ESC 關閉</span></div>
+</div>
+
 <!-- 🎯 投影雷射筆 -->
 <div class="laser-dot" id="laserDot" aria-hidden="true"></div>
 
@@ -1081,26 +1274,34 @@
     document.getElementById('toggleIceTipBtn').textContent = shown ? '🙈 隱藏接話提示' : '💡 顯示講師接話提示';
   }
 
+  function openLightbox(src, caption) {
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lbCaption').textContent = caption || '';
+    document.getElementById('imgLightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('imgLightbox').classList.remove('open'); }
+
   document.addEventListener('keydown', (e) => {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    const lbOpen = document.getElementById('imgLightbox').classList.contains('open');
     const vidOpen = document.getElementById('videoModal').classList.contains('open');
     const iceOpen = document.getElementById('icebreakerModal').classList.contains('open');
-    if (e.key === 'Escape') { if (vidOpen) closeVideos(); if (iceOpen) closeIcebreaker(); return; }
+    if (e.key === 'Escape') { if (lbOpen) closeLightbox(); if (vidOpen) closeVideos(); if (iceOpen) closeIcebreaker(); return; }
     if (e.key === 'l' || e.key === 'L') { toggleLaserMode(); return; }
     if (e.key === 'r' || e.key === 'R') { toggleRedFocus(); return; }
-    if (vidOpen || iceOpen) return;
+    if (lbOpen || vidOpen || iceOpen) return;
     if (e.key === 'ArrowRight') nextStep();
     if (e.key === 'ArrowLeft') prevStep();
   });
 
-  // ===== STEP 1：引擎室 6 熱點 =====
+  // ===== STEP 1：引擎室 6 熱點（結合對應 Q 版圖解） =====
   const HOTSPOTS = [
-    { name: "🛢️ 引擎機油", title: "1. 引擎機油（油量＆油質）", body: "• 抽出機油尺擦乾淨再插回，確認油面落在 <b>上限（F）與下限（L）</b>之間。<br/>• 儀表板機油紅燈亮起＝<strong>機油壓力不足</strong>，必須立刻靠邊熄火，切勿硬開縮缸！<br/>• 記得：加油時務必將引擎熄火。" },
-    { name: "🛑 煞車油", title: "2. 煞車油（最常被忽略的保命油！）", body: "• 正常為清澈透亮金黃色；若變暗沉代表變質或橡膠皮碗受損。<br/>• <strong>含水量過高會降低沸點</strong>，連續下坡煞車容易產生<strong>「氣阻現象」導致煞車完全失靈</strong>！務必依週期回廠檢測更換。" },
-    { name: "💧 冷卻水", title: "3. 冷卻水（專用冷卻液／副水箱）", body: "• 冷車時目視檢查<b>副水箱液面</b>是否在上下限之間，不足須補充專用冷卻液。<br/>• 🔥 <strong>致命警告：引擎水溫高或剛熄火時，絕對不可轉開壓力式水箱蓋</strong>，高壓滾燙蒸氣會瞬間噴出燙傷！" },
-    { name: "🔋 電瓶＆樁頭", title: "4. 電瓶水高度＆樁頭清潔", body: "• 檢查電瓶樁頭是否鬆動或生鏽粉塵，可用濕布擦拭避免漏電。<br/>• 傳統加水電瓶須補充<strong>蒸餾水</strong>（不可加自來水）；一般電瓶壽命約 <b>2–3 年</b>，建議每半年檢測一次。" },
-    { name: "🌧️ 雨刷水＆尿素", title: "5. 雨刷水、柴油尿素＆全車燈光", body: "• 定期補滿雨刷水；柴油車須留意<strong>尿素溶液（AdBlue）</strong>警示燈，見底可能導致車輛無法再發動。<br/>• 發動前後順手巡視：頭燈、煞車燈、方向燈、車牌清潔與車底有無漏油漏水。" },
-    { name: "📅 定期保養週期", title: "6. 定期保養怎麼算？里程 vs. 時間", body: "• <b>里程計算</b>：新車 1,000 公里後，原則每 <strong>1 萬公里</strong>定期保養（依原廠車主手冊為準）。<br/>• <b>時間計算</b>：就算很少開，也建議每 <strong>半年</strong>回廠檢查一次（油品會隨時間氧化劣化）。<br/>• 良好駕駛習慣（不急煞、不猛催）本身就是最好的保養！" }
+    { name: "🛢️ 燃油＆機油", img: "assets/m1_oil.webp", title: "1. 燃油與引擎機油檢查", body: "• 抽出機油尺確認油面在 <b>上限（F）～下限（L）</b>間；機油紅燈亮＝<strong>油壓不足，立即熄火</strong>！加油時務必熄火。" },
+    { name: "🛑 煞車油", img: "assets/m1_brake.webp", title: "2. 煞車油（最常被忽略的保命油！）", body: "• 正常呈清澈金黃色；<strong>含水量過高會降低沸點</strong>，連續煞車產生<strong>「氣阻」導致失靈</strong>！務必依週期檢換。" },
+    { name: "💧 三大水量", img: "assets/m1_water.webp", title: "3. 冷卻水・電瓶水・雨刷水", body: "• 冷車看副水箱液面（加專用冷卻液）；🔥 <strong>引擎過熱嚴禁轉開水箱蓋</strong>防燙傷！傳統電瓶補蒸餾水。" },
+    { name: "🔋 電瓶樁頭", img: "assets/m1_water.webp", title: "4. 電瓶壽命與樁頭清潔", body: "• 濕布擦淨樁頭粉塵防漏電；一般電瓶壽命約 <b>2–3 年</b>，建議每半年檢測一次。" },
+    { name: "💡 漏油＆燈光", img: "assets/m1_leak_light.webp", title: "5. 漏油漏水與全車燈光巡檢", body: "• 發動前後巡視車底有無漏油漏水，確認頭燈、煞車燈、方向燈、倒車燈與霧燈亮度正常。" },
+    { name: "🚗 外觀四項", img: "assets/m1_exterior.webp", title: "6. 行車前四項外觀檢查", body: "• 確認車牌號碼清晰、反光器完整、車身水平高度正常與外觀清潔，安全上路零違規！" }
   ];
   let visitedHs = new Set([0]);
   function selectHotspot(idx) {
@@ -1110,9 +1311,69 @@
       `<button class="ck-pill ${i===idx?'active':''} ${visitedHs.has(i)?'done':''}" onclick="selectHotspot(${i})">${visitedHs.has(i)?'✓ ':''}${h.name}</button>`
     ).join('');
     const h = HOTSPOTS[idx];
-    document.getElementById('hsCard').innerHTML = `<h3>${h.title}</h3><div class="sim-detail">${h.body}</div>`;
+    document.getElementById('hsCard').innerHTML = `
+      <h3>${h.title}</h3>
+      <div class="sim-detail">${h.body}</div>
+      <div class="hs-img-box" onclick="openLightbox('${h.img}', '${h.title}')" title="點擊全螢幕放大">
+        <span class="g-zoom-tag">🔍 放大圖解</span>
+        <img src="${h.img}" alt="${h.title}" loading="eager" />
+      </div>`;
   }
   selectHotspot(0);
+
+  // ===== STEP 1 分頁二：觀念與手冊 5 張圖解 =====
+  const S1_GALS = [
+    [
+      { img: "assets/m1_purpose.webp", lbl: "① 車輛定期保養六大目的" },
+      { img: "assets/m1_habit.webp", lbl: "② 正確保養觀念與駕駛習慣" },
+      { img: "assets/m1_category.webp", lbl: "③ 車輛保養三大分類" }
+    ],
+    [
+      { img: "assets/m1_manual.webp", lbl: "④ 學會閱讀車主保養手冊" },
+      { img: "assets/m1_repair.webp", lbl: "⑤ 汽車故障修理維護指南" }
+    ]
+  ];
+  function renderS1Gal(p) {
+    document.getElementById('s1GalBtn0').style.borderColor = p === 0 ? 'var(--amber)' : 'var(--border)';
+    document.getElementById('s1GalBtn1').style.borderColor = p === 1 ? 'var(--amber)' : 'var(--border)';
+    const grid = document.getElementById('s1Gallery');
+    grid.className = `gallery-grid ${p === 0 ? 'cols-3' : 'cols-2'}`;
+    grid.innerHTML = S1_GALS[p].map(item => `
+      <div class="g-card tall" onclick="openLightbox('${item.img}', '${item.lbl}')">
+        <span class="g-zoom-tag">🔍 放大</span>
+        <img src="${item.img}" alt="${item.lbl}" loading="eager" />
+        <div class="g-card-lbl">${item.lbl}</div>
+      </div>`).join('');
+  }
+  renderS1Gal(0);
+
+  // ===== STEP 3 分頁二：輪胎 7 大圖解 =====
+  const S3_GALS = [
+    [
+      { img: "assets/m3_wheel.webp", lbl: "① 輪胎與鋼圈檢查" },
+      { img: "assets/m3_tire_look.webp", lbl: "② 輪胎外觀檢查重點" },
+      { img: "assets/m3_psi.webp", lbl: "③ 胎壓檢查標準" },
+      { img: "assets/m3_tread.webp", lbl: "④ 胎紋與磨耗指示（TWI）" }
+    ],
+    [
+      { img: "assets/m3_dot_age.webp", lbl: "⑤ 輪胎日期、磨耗與更換時機" },
+      { img: "assets/m3_blowout.webp", lbl: "⑥ 常見 10 大爆胎風險" },
+      { img: "assets/m3_load_speed.webp", lbl: "⑦ 輪胎荷重與速度代號指南" }
+    ]
+  ];
+  function renderS3Gal(p) {
+    document.getElementById('s3GalBtn0').style.borderColor = p === 0 ? 'var(--amber)' : 'var(--border)';
+    document.getElementById('s3GalBtn1').style.borderColor = p === 1 ? 'var(--amber)' : 'var(--border)';
+    const grid = document.getElementById('s3Gallery');
+    grid.className = `gallery-grid ${p === 0 ? 'cols-2' : 'cols-3'}`;
+    grid.innerHTML = S3_GALS[p].map(item => `
+      <div class="g-card ${p === 1 ? 'tall' : ''}" onclick="openLightbox('${item.img}', '${item.lbl}')">
+        <span class="g-zoom-tag">🔍 放大</span>
+        <img src="${item.img}" alt="${item.lbl}" loading="eager" />
+        <div class="g-card-lbl">${item.lbl}</div>
+      </div>`).join('');
+  }
+  renderS3Gal(0);
 
   // ===== STEP 2：儀表板亮燈急診室 =====
   const LAMPS = [
