@@ -337,10 +337,16 @@
     border-radius: 12px;
     padding: 6px;
     cursor: zoom-in;
+    aspect-ratio: 16 / 9;
+    max-height: clamp(170px, 28vh, 250px);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .hs-img-box img {
     width: 100%;
-    max-height: clamp(160px, 26vh, 235px);
+    height: 100%;
     object-fit: contain;
     border-radius: 8px;
     display: block;
@@ -1628,6 +1634,25 @@
   }
   function restartQuiz() { qIdx = 0; qScore = 0; renderQuiz(); }
   renderQuiz();
+
+  // ===== 🚀 背景預載所有 22 張 WebP 圖解（點擊熱點與切頁 0 延遲秒開！） =====
+  window.addEventListener('load', () => {
+    const allImgs = [
+      'assets/m1_oil.webp', 'assets/m1_brake.webp', 'assets/m1_water.webp',
+      'assets/m1_leak_light.webp', 'assets/m1_exterior.webp',
+      'assets/m1_purpose.webp', 'assets/m1_habit.webp', 'assets/m1_category.webp',
+      'assets/m1_manual.webp', 'assets/m1_repair.webp',
+      'assets/m2_dash1.webp', 'assets/m2_dash2.webp', 'assets/m2_body.webp',
+      'assets/m3_wheel.webp', 'assets/m3_tire_look.webp', 'assets/m3_psi.webp',
+      'assets/m3_tread.webp', 'assets/m3_dot_age.webp', 'assets/m3_blowout.webp',
+      'assets/m3_load_speed.webp', 'assets/m4_smooth.webp', 'assets/m4_rain.webp'
+    ];
+    allImgs.forEach((src) => {
+      const im = new Image();
+      im.decoding = 'async';
+      im.src = src;
+    });
+  });
 </script>
 </body>
 </html>
